@@ -1,0 +1,2614 @@
+Codestudio · HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#3c3c3c">
+<meta name="mobile-web-app-capable" content="yes">
+<title>CodeStudio</title>
+<style>
+:root{--bg:#1e1e1e;--side:#252526;--bar:#333333;--title:#3c3c3c;--tab:#2d2d2d;--line:#3f3f46;--fg:#d4d4d4;--mut:#9a9a9a;--acc:#0a84d8;--accfg:#fff;--status:#007acc;--input:#3c3c3c;--hover:#2a2d2e;--sel:#37373d;--green:#2ea043;--red:#d9453b;--kw:#569cd6;--str:#ce9178;--num:#b5cea8;--com:#6a9955;--fn:#dcdcaa;--pre:#c586c0;--var:#9cdcfe;--type:#4ec9b0;--tag:#569cd6;--punct:#808080;--sel2:#d7ba7d;--cssv:#ce9178;--fs:14px;color-scheme:dark}
+:root.light{--bg:#ffffff;--side:#f3f3f3;--bar:#e4e4e4;--title:#dddddd;--tab:#ececec;--line:#d0d0d0;--fg:#1f2328;--mut:#6a6a6a;--acc:#0969c3;--input:#ffffff;--hover:#e8e8e8;--sel:#dbe7f5;--kw:#0000cc;--str:#a31515;--num:#08703f;--com:#3a7d20;--fn:#795e26;--pre:#af00db;--var:#001080;--type:#267f99;--tag:#800000;--punct:#800000;--sel2:#800000;--cssv:#0451a5;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+input,textarea,select{background:var(--input);border:1px solid var(--line);border-radius:6px;padding:10px 12px;width:100%;outline:none}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:-1px}
+[hidden]{display:none!important}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{background:var(--acc);color:var(--accfg);border-radius:8px;padding:12px 16px;font-weight:600;width:100%}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn.danger{background:var(--red)}
+.btn.small{width:auto;padding:7px 12px;font-size:13px;border-radius:6px}
+.link{color:var(--acc);padding:6px;font-weight:600}
+/* auth screens */
+.screen{position:fixed;inset:0;overflow:auto;display:flex;padding:24px;background:var(--bg)}
+.card{margin:auto;width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px}
+.card h1{font-size:26px;letter-spacing:-.02em}
+.card p{color:var(--mut)}
+.card label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+.card label input,.card label select{color:var(--fg);font-size:15px}
+.err{color:var(--red)!important;min-height:20px;font-size:13px}
+.row{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.logo{width:72px;height:72px;border-radius:18px;background:var(--acc);color:#fff;display:grid;place-items:center;font:700 26px ui-monospace,monospace}
+.slide{min-height:190px;display:flex;flex-direction:column;gap:10px}
+.demo{font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--side);border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre;overflow:auto}
+.dots{display:flex;gap:6px;justify-content:center}.dots i{width:8px;height:8px;border-radius:4px;background:var(--line);transition:.2s}.dots i.on{width:22px;background:var(--acc)}
+/* IDE */
+#ide{position:fixed;left:0;right:0;top:0;height:100dvh;display:flex;flex-direction:column}
+header{height:48px;background:var(--title);display:flex;align-items:center;gap:6px;padding:0 6px;flex:none}
+header .name{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px;color:var(--mut)}
+header select{width:auto;padding:5px 4px;font-size:13px}
+.ib{width:36px;height:36px;display:grid;place-items:center;border-radius:6px;flex:none}
+.ib:active,.ib:hover{background:var(--hover)}
+.run{background:var(--green);color:#fff;border-radius:6px;padding:0 12px;height:34px;display:flex;align-items:center;gap:5px;font-weight:700;flex:none}
+.run svg{width:14px;height:14px;fill:currentColor}.run.stop{background:var(--red)}
+#main{flex:1;display:flex;min-height:0;position:relative}
+nav{width:46px;background:var(--bar);display:flex;flex-direction:column;align-items:center;padding:4px 0;gap:2px;flex:none}
+nav button{width:46px;height:46px;display:grid;place-items:center;color:var(--mut);border-left:2px solid transparent}
+nav button.on{color:var(--fg);border-left-color:var(--acc)}
+nav .sp{flex:1}
+.avatar{width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;background-size:cover;background-position:center}
+aside{width:260px;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;flex:none;min-height:0}
+aside h2{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:4px}
+aside h2 span:last-child{display:flex}
+#sidebody{overflow:auto;flex:1;padding-bottom:12px}
+.pad{padding:0 12px 10px;display:flex;flex-direction:column;gap:10px}
+.pad label{font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:3px}
+.pad input,.pad textarea,.pad select{padding:7px 9px;color:var(--fg)}
+.pad label.check{flex-direction:row;align-items:center;gap:8px;color:var(--fg)}.check input{width:auto}
+.hint{font-size:12px;color:var(--mut)}
+.item{display:flex;align-items:center;gap:6px;padding:0 4px 0 10px;min-height:34px;cursor:pointer;white-space:nowrap;font-size:13px}
+.item:hover{background:var(--hover)}.item.on{background:var(--sel)}
+.item .n{flex:1;overflow:hidden;text-overflow:ellipsis}
+.item .more{color:var(--mut);padding:4px 8px}
+.ext{font:700 9px ui-monospace,monospace;min-width:22px;text-align:center;color:var(--mut)}
+.ext.c{color:#5c9fd8}.ext.py{color:#e5c453}.ext.js{color:#e8d44d}.ext.html{color:#e8774a}.ext.css{color:#8b7fe8}.ext.txt{color:#7bc275}
+#center{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+#tabs{height:36px;background:var(--tab);display:flex;overflow-x:auto;flex:none;scrollbar-width:none}
+.tab{display:flex;align-items:center;gap:6px;padding:0 4px 0 10px;border-right:1px solid var(--line);white-space:nowrap;color:var(--mut);font-size:13px;cursor:pointer}
+.tab.on{background:var(--bg);color:var(--fg);box-shadow:inset 0 2px var(--acc)}
+.tab b{font-weight:400;padding:4px 7px}
+#editor{flex:1;display:flex;min-height:60px;font:var(--fs)/1.5 ui-monospace,Menlo,Consolas,"Droid Sans Mono",monospace;overflow:hidden}
+#gutter{padding:8px 6px 40px;text-align:right;color:var(--mut);white-space:pre;overflow:hidden;min-width:36px;user-select:none;opacity:.7}
+#codewrap{flex:1;position:relative;min-width:0}
+#hl,#code{position:absolute;inset:0;padding:8px 8px 40px;white-space:pre;overflow:auto;font:inherit;line-height:1.5;tab-size:4;letter-spacing:0;font-variant-ligatures:none}
+#hl{pointer-events:none;overflow:hidden}
+#code{background:transparent;color:transparent;caret-color:var(--fg);border:0;border-radius:0;outline:0!important;resize:none;width:100%;height:100%}
+#code::selection{background:#4a7fb566}
+.k{color:var(--kw)}.s{color:var(--str)}.m{color:var(--num)}.c_{color:var(--com)}.f{color:var(--fn)}.p{color:var(--pre)}.v{color:var(--var)}.ty{color:var(--type)}.tg{color:var(--tag)}.tp{color:var(--punct)}.sel{color:var(--sel2)}.cv{color:var(--cssv)}
+ 
+#empty{flex:1;display:grid;place-content:center;gap:10px;padding:20px;text-align:center;color:var(--mut)}
+#drag{height:12px;border-top:1px solid var(--line);cursor:row-resize;touch-action:none;flex:none;display:grid;place-items:center;background:var(--bg)}
+#drag i{width:36px;height:3px;border-radius:2px;background:var(--line)}
+#panel{height:38%;display:flex;flex-direction:column;flex:none;min-height:36px}
+#ptabs{display:flex;align-items:center;gap:2px;padding:0 6px;border-bottom:1px solid var(--line);flex:none;overflow-x:auto}
+#ptabs button{font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:7px 8px;color:var(--mut);border-bottom:2px solid transparent;white-space:nowrap}
+#ptabs button.on{color:var(--fg);border-bottom-color:var(--acc)}
+#ptabs .sp{flex:1}
+.pacts{position:sticky;right:0;display:flex;background:var(--bg);flex:none}#ptabs .pacts button{padding:6px 7px}.pacts svg{width:18px;height:18px}
+@media (max-width:720px){#ptabs{gap:0}#ptabs button{padding:8px 5px;letter-spacing:0}}
+#term,#problems,#stdin,#preview,#console{flex:1;min-height:0}
+#term,#problems,#console{overflow:auto;padding:8px 10px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+#term .in{color:#4ec9b0}#term .er{color:var(--red)}#term .sys{color:var(--mut)}
+#entry{display:inline-flex;gap:6px;width:100%;margin-top:4px}
+#entry input{flex:1;min-width:0;padding:6px 8px;font:inherit}
+#stdin{border:0;border-radius:0;resize:none;font:13px/1.5 ui-monospace,monospace}
+#preview{border:0;background:#fff;width:100%}
+.prob{display:block;text-align:left;width:100%;color:var(--red);padding:4px 0;font:inherit;white-space:pre-wrap}
+#keys{display:flex;gap:4px;overflow-x:auto;padding:4px;background:var(--side);border-top:1px solid var(--line);flex:none;scrollbar-width:none}
+#keys button{min-width:36px;height:34px;padding:0 8px;background:var(--input);border:1px solid var(--line);border-radius:5px;font-family:ui-monospace,monospace;flex:none}
+footer{height:24px;background:var(--status);color:#fff;display:flex;align-items:center;gap:12px;padding:0 10px;font-size:11px;flex:none;white-space:nowrap;overflow:hidden}
+footer .sp{flex:1}
+#shade{position:absolute;inset:0 0 0 46px;background:#0007;z-index:4}
+.modal{position:fixed;inset:0;background:#0009;display:flex;padding:16px;z-index:20;overflow:auto}
+.sheet{margin:auto;width:100%;max-width:380px;background:var(--side);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.sheet h3{font-size:17px;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats div{background:var(--bg);border-radius:8px;padding:8px}.stats b{display:block;font-size:20px}.stats span{font-size:11px;color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:var(--title);border:1px solid var(--line);border-radius:8px;padding:9px 14px;z-index:30;max-width:90%;font-size:13px;box-shadow:0 4px 16px #0006}
+@media (max-width:720px){aside{position:absolute;left:46px;top:0;bottom:0;z-index:5;width:min(280px,calc(100% - 70px))}header .name{visibility:hidden}header{gap:2px}header select{max-width:92px}header .opt{display:none}}
+@media (min-width:721px){#shade{display:none}#keys{display:none}}
+@media (max-height:520px){#keys{padding:2px}#panel{height:34%}}
+#suggest{position:fixed;z-index:15;overflow-y:auto;background:var(--side);border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 20px #0008;font:13px/1.3 ui-monospace,Menlo,Consolas,monospace}
+#suggest div{display:flex;align-items:center;gap:8px;padding:0 8px;min-height:34px;cursor:pointer;white-space:nowrap}
+#suggest div.on{background:var(--sel)}
+#suggest i{font-style:normal;width:16px;text-align:center;flex:none}
+#suggest b{font-weight:400}
+#suggest small{margin-left:auto;color:var(--mut);overflow:hidden;text-overflow:ellipsis;min-width:0;font-size:11px}
+.ib[aria-pressed=true]{background:var(--acc);color:#fff}
+#hidepanel{display:none}
+#ide.focus nav,#ide.focus aside,#ide.focus #shade,#ide.focus footer{display:none}
+#ide.focus:not(.showpanel) #drag,#ide.focus:not(.showpanel) #panel{display:none}
+#ide.focus #hidepanel{display:block}
+:root.desk header .opt{display:grid}
+@media (pointer:coarse){:root.desk #keys{display:flex}}
+</style>
+</head>
+<body>
+<section id="start" class="screen" hidden><div class="card">
+  <div class="logo">&lt;/&gt;</div>
+  <h1>CodeStudio</h1>
+  <div class="slide" id="slide"></div>
+  <div class="dots" id="dots"></div>
+  <button class="btn" id="next">Next</button>
+  <button class="link" id="skip">Skip</button>
+</div></section>
+ 
+<section id="auth" class="screen" hidden><form class="card" id="authform" novalidate></form></section>
+ 
+<div id="ide" hidden>
+  <header>
+    <button class="ib" data-act="menu" aria-label="Toggle sidebar" data-icon="menu"></button>
+    <span class="name" id="title">CodeStudio</span>
+    <select id="lang" aria-label="Language"><option value="c">C</option><option value="py">Python</option><option value="js">JavaScript</option><option value="html">HTML</option><option value="css">CSS</option></select>
+    <button class="ib" data-act="save" aria-label="Save" data-icon="save"></button>
+    <button class="ib" data-act="desk" id="deskbtn" aria-label="Desktop site" title="Desktop site" aria-pressed="false" data-icon="desk"></button>
+    <button class="ib" data-act="full" id="fullbtn" aria-label="Full screen" title="Full screen" aria-pressed="false" data-icon="full"></button>
+    <button class="ib opt" data-act="palette" aria-label="Commands" data-icon="cmd"></button>
+    <button class="run" id="run" data-act="run"></button>
+  </header>
+  <div id="main">
+    <nav>
+      <button data-view="files" aria-label="Explorer" data-icon="files"></button>
+      <button data-view="search" aria-label="Search" data-icon="search"></button>
+      <button data-view="runs" aria-label="Saved outputs" data-icon="history"></button>
+      <span class="sp"></span>
+      <button data-view="profile" aria-label="Profile"><span class="avatar" id="navav"></span></button>
+      <button data-view="settings" aria-label="Settings" data-icon="gear"></button>
+    </nav>
+    <div id="shade" hidden></div>
+    <aside id="side" hidden><h2><span id="sidetitle"></span><span id="sideacts"></span></h2><div id="sidebody"></div></aside>
+    <div id="center">
+      <div id="tabs"></div>
+      <div id="empty" hidden><p>No file open</p><button class="btn small" data-act="newfile">New file</button><button class="btn small ghost" data-act="openfolder">Open folder</button></div>
+      <div id="editor"><div id="gutter"></div><div id="codewrap"><pre id="hl" aria-hidden="true"></pre><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Code editor"></textarea></div></div>
+      <div id="drag"><i></i></div>
+      <div id="panel">
+        <div id="ptabs">
+          <button data-panel="term">Terminal</button><button data-panel="stdin">Input</button><button data-panel="preview">Preview</button><button data-panel="console">Console</button><button data-panel="problems">Problems</button>
+          <span class="sp"></span>
+          <span class="pacts"><button data-act="hidepanel" id="hidepanel" aria-label="Hide terminal" title="Hide terminal">✕</button><button data-act="saveout" aria-label="Save output" title="Save output"></button><button data-act="clear" aria-label="Clear" title="Clear"></button></span>
+        </div>
+        <div id="term"></div>
+        <textarea id="stdin" placeholder="Text input mode: type all program input here, one value or line at a time, then press Run." hidden></textarea>
+        <iframe id="preview" sandbox="allow-scripts allow-modals allow-forms" title="Preview" hidden></iframe>
+        <div id="console" hidden></div>
+        <div id="problems" hidden></div>
+      </div>
+      <div id="keys"></div>
+    </div>
+  </div>
+  <footer><span id="net"></span><span id="disk"></span><span class="sp"></span><span id="pos"></span><span id="ftype"></span></footer>
+</div>
+<input type="file" id="pickfiles" multiple hidden><input type="file" id="pickdir" webkitdirectory multiple hidden><input type="file" id="pickphoto" accept="image/*" hidden>
+<div id="suggest" role="listbox" aria-label="Suggestions" hidden></div>
+<div id="toast" hidden></div>
+<script type="text/worker" id="w-engine">
+/* PocketC: a small C compiler (C -> JavaScript) that runs fully offline */
+var PocketC = (function () {
+"use strict";
+function CErr(msg, line) { const e = new Error(msg); e.cline = line; e.compile = true; return e; }
+ 
+/* ---------- preprocessor + lexer ---------- */
+const PUNCT = ['<<=','>>=','...','->','++','--','<<','>>','<=','>=','==','!=','&&','||','+=','-=','*=','/=','%=','&=','^=','|=',
+  '{','}','(',')','[',']',';',',','.','?',':','+','-','*','/','%','=','<','>','!','~','&','|','^'];
+const ESC = {n:'\n',t:'\t',r:'\r','0':'\0','\\':'\\',"'":"'",'"':'"',a:'\x07',b:'\b',f:'\f',v:'\v','?':'?'};
+ 
+function stripComments(s) {
+  return s.replace(/("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(\/\/[^\n]*)|(\/\*[\s\S]*?(\*\/|$))/g,
+    (m, str, lc, bc) => str ? str : (bc ? ' ' + bc.replace(/[^\n]/g, '') : ' '));
+}
+function lexLine(s, line, out) {
+  let i = 0;
+  while (i < s.length) {
+    const c = s[i]; let m;
+    if (/\s/.test(c)) { i++; continue; }
+    const rest = s.slice(i);
+    if ((m = /^[A-Za-z_]\w*/.exec(rest))) { out.push({k:'id', v:m[0], line}); }
+    else if ((m = /^(0[xX][0-9a-fA-F]+|0[bB][01]+|(\d+\.?\d*([eE][+-]?\d+)?|\.\d+([eE][+-]?\d+)?))([uUlLfF]*)/.exec(rest))) {
+      const body = m[1], suf = m[5].toLowerCase();
+      const isF = !/^0[xXbB]/.test(body) && (/[.eE]/.test(body) || suf.includes('f'));
+      let v;
+      if (isF) v = parseFloat(body);
+      else if (/^0[0-7]+$/.test(body)) v = BigInt('0o' + body.slice(1));
+      else v = BigInt(body);
+      out.push({k:'num', v, isF, suf, line});
+    }
+    else if (c === '"' || c === "'") {
+      let j = i + 1, str = '';
+      while (j < s.length && s[j] !== c) {
+        if (s[j] === '\\') {
+          const e = s[j+1]; let h;
+          if (e === 'x' && (h = /^[0-9a-fA-F]{1,2}/.exec(s.slice(j+2)))) { str += String.fromCharCode(parseInt(h[0],16)); j += 2 + h[0].length; continue; }
+          if ((h = /^[0-7]{1,3}/.exec(s.slice(j+1)))) { str += String.fromCharCode(parseInt(h[0],8)); j += 1 + h[0].length; continue; }
+          str += ESC[e] !== undefined ? ESC[e] : e; j += 2;
+        } else str += s[j++];
+      }
+      if (j >= s.length) throw CErr('missing terminating ' + c + ' character', line);
+      if (c === '"') out.push({k:'str', v:str, line});
+      else { if (!str.length) throw CErr('empty character constant', line); out.push({k:'chr', v:str.charCodeAt(0), line}); }
+      i = j + 1; continue;
+    }
+    else {
+      const p = PUNCT.find(p => rest.startsWith(p));
+      if (!p) throw CErr("stray '" + c + "' in program", line);
+      out.push({k:'p', v:p, line}); i += p.length; continue;
+    }
+    i += m[0].length;
+  }
+}
+function preprocess(src) {
+  const lines = stripComments(src.replace(/\r/g, '')).split('\n');
+  const macros = new Map(), toks = [], cond = [];
+  const predefine = (n, body) => { const b = []; lexLine(body, 0, b); macros.set(n, {body:b}); };
+  predefine('NULL','0'); predefine('EOF','(-1)'); predefine('INT_MAX','2147483647'); predefine('INT_MIN','(-2147483647-1)');
+  predefine('LLONG_MAX','9223372036854775807LL'); predefine('RAND_MAX','2147483647'); predefine('true','1'); predefine('false','0');
+  predefine('EXIT_SUCCESS','0'); predefine('EXIT_FAILURE','1'); predefine('M_PI','3.14159265358979323846');
+  predefine('FLT_MAX','3.402823e38'); predefine('DBL_MAX','1.7976931348623157e308'); predefine('CHAR_BIT','8'); predefine('CLOCKS_PER_SEC','1000');
+  let pending = [];
+  const flush = () => { if (pending.length) { for (const t of expand(pending, macros, new Set())) toks.push(t); pending = []; } };
+  for (let n = 0; n < lines.length; n++) {
+    let l = lines[n]; const line = n + 1;
+    while (l.endsWith('\\') && n + 1 < lines.length) l = l.slice(0,-1) + lines[++n];
+    const d = /^\s*#\s*(\w+)\s*(.*)$/.exec(l);
+    const active = cond.every(c => c.on);
+    if (d) {
+      flush();
+      const [, name, arg] = d;
+      if (name === 'ifdef' || name === 'ifndef') { const on = macros.has(arg.trim()) === (name === 'ifdef'); cond.push({on, done:on}); }
+      else if (name === 'if') { const on = /^\s*[1-9]/.test(arg) || (/defined\s*\(?\s*(\w+)/.test(arg) && macros.has(RegExp.$1)); cond.push({on, done:on}); }
+      else if (name === 'else' || name === 'elif') { const c = cond[cond.length-1]; if (c) { c.on = !c.done && (name === 'else' || /^\s*[1-9]/.test(arg)); c.done = c.done || c.on; } }
+      else if (name === 'endif') cond.pop();
+      else if (!active) continue;
+      else if (name === 'include') {
+        if (!/^[<"](stdio|stdlib|string|math|ctype|stdbool|limits|float|time|assert|stdint|stddef|conio|unistd)\.h[>"]/.test(arg.trim()))
+          throw CErr(arg.trim() + ': No such file (supported: stdio, stdlib, string, math, ctype, stdbool, limits, time)', line);
+      }
+      else if (name === 'define') {
+        const m = /^([A-Za-z_]\w*)(\(([^)]*)\))?\s*(.*)$/.exec(arg);
+        if (m) { const body = []; lexLine(m[4], line, body); macros.set(m[1], {body, params: m[2] ? m[3].split(',').map(s => s.trim()).filter(Boolean) : null}); }
+      }
+      else if (name === 'undef') macros.delete(arg.trim());
+      continue;
+    }
+    if (active) lexLine(l, line, pending);
+  }
+  flush();
+  toks.push({k:'eof', v:'<end of file>', line: lines.length});
+  return toks;
+}
+function expand(toks, macros, seen) {
+  const out = [];
+  for (let i = 0; i < toks.length; i++) {
+    const t = toks[i], m = t.k === 'id' && macros.get(t.v);
+    if (!m || seen.has(t.v)) { out.push(t); continue; }
+    let body = m.body;
+    if (m.params) {
+      if (!toks[i+1] || toks[i+1].v !== '(') { out.push(t); continue; }
+      const args = [[]]; let depth = 0, j = i + 1;
+      for (; j < toks.length; j++) {
+        const v = toks[j].k === 'p' ? toks[j].v : null;
+        if (v === '(') { if (depth++ === 0) continue; }
+        else if (v === ')') { if (--depth === 0) break; }
+        else if (v === ',' && depth === 1) { args.push([]); continue; }
+        args[args.length-1].push(toks[j]);
+      }
+      body = [];
+      for (const b of m.body) { const k = b.k === 'id' ? m.params.indexOf(b.v) : -1; if (k >= 0) body.push(...expand(args[k] || [], macros, seen)); else body.push(b); }
+      i = j;
+    }
+    const s = new Set(seen); s.add(t.v);
+    for (const x of expand(body, macros, s)) out.push(Object.assign({}, x, {line: t.line}));
+  }
+  return out;
+}
+ 
+/* ---------- types ---------- */
+const I = (size, signed, name) => ({k:'int', size, signed, name, align:size});
+const T = {
+  void:{k:'void', size:1, align:1}, bool:I(1,false,'_Bool'), char:I(1,true,'char'), uchar:I(1,false,'unsigned char'),
+  short:I(2,true,'short'), ushort:I(2,false,'unsigned short'), int:I(4,true,'int'), uint:I(4,false,'unsigned'),
+  long:I(8,true,'long'), ulong:I(8,false,'unsigned long'), float:{k:'float', size:4, align:4}, double:{k:'float', size:8, align:8}
+};
+const ptr = to => ({k:'ptr', to, size:4, align:4});
+const arr = (of, len) => ({k:'array', of, len, align: of.align, get size() { return typeof this.len === 'number' ? this.len * this.of.size : 0; }});
+const isAgg = t => t.k === 'array' || t.k === 'struct';
+const isNum = t => t.k === 'int' || t.k === 'float';
+const is64 = t => t.k === 'int' && t.size === 8;
+const isVLA = t => t.k === 'array' && (typeof t.len === 'object' && t.len !== null || isVLA(t.of));
+ 
+/* ---------- parser ---------- */
+const TYPEKW = new Set(['void','char','short','int','long','float','double','signed','unsigned','_Bool','bool','struct','union','enum','const','volatile','static','extern','register','typedef','auto','inline','size_t','FILE','time_t','clock_t','int8_t','int16_t','int32_t','int64_t','uint8_t','uint16_t','uint32_t','uint64_t']);
+const FIXED = {size_t:T.uint, FILE:T.int, time_t:T.long, clock_t:T.int, int8_t:T.char, int16_t:T.short, int32_t:T.int, int64_t:T.long, uint8_t:T.uchar, uint16_t:T.ushort, uint32_t:T.uint, uint64_t:T.ulong};
+ 
+function parse(toks) {
+  let p = 0, uid = 0, curFn = null;
+  const scopes = [{vars:new Map(), tags:new Map()}];
+  const funcs = new Map(), globals = [];
+  const peek = (o = 0) => toks[p+o];
+  const line = () => toks[p].line;
+  const next = () => toks[p++];
+  const is = v => toks[p].k === 'p' && toks[p].v === v;
+  const isId = v => toks[p].k === 'id' && toks[p].v === v;
+  const accept = v => is(v) ? (p++, true) : false;
+  const expect = v => {
+    if (is(v)) return next();
+    const prev = toks[p-1] || toks[p];
+    if (v === ';') throw CErr("expected ';' after '" + prev.v + "'", prev.line);
+    throw CErr("expected '" + v + "' before '" + toks[p].v + "'", line());
+  };
+  const lookup = n => { for (let i = scopes.length-1; i >= 0; i--) { const s = scopes[i].vars.get(n); if (s) return s; } return null; };
+  const lookupTag = n => { for (let i = scopes.length-1; i >= 0; i--) { const s = scopes[i].tags.get(n); if (s) return s; } return null; };
+  const push = () => scopes.push({vars:new Map(), tags:new Map()});
+  const pop = () => scopes.pop();
+  const declare = (name, sym) => { scopes[scopes.length-1].vars.set(name, sym); return sym; };
+  const startsType = (o = 0) => { const t = peek(o); if (t.k !== 'id') return false; if (TYPEKW.has(t.v)) return true; const s = lookup(t.v); return !!s && s.kind === 'typedef'; };
+ 
+  function specifiers() {
+    let storage = null, base = null, sign = null, longs = 0, short = false, word = null;
+    for (;;) {
+      const t = peek(); if (t.k !== 'id') break;
+      const v = t.v;
+      if (v === 'const' || v === 'volatile' || v === 'register' || v === 'auto' || v === 'inline' || v === 'extern') p++;
+      else if (v === 'static' || v === 'typedef') { storage = v; p++; }
+      else if (v === 'signed' || v === 'unsigned') { sign = v; p++; }
+      else if (v === 'long') { longs++; p++; }
+      else if (v === 'short') { short = true; p++; }
+      else if (v === 'void' || v === 'char' || v === 'int' || v === 'float' || v === 'double' || v === '_Bool' || v === 'bool') { word = v; p++; }
+      else if (v === 'struct' || v === 'union') { p++; base = structSpec(v === 'union'); }
+      else if (v === 'enum') { p++; base = enumSpec(); }
+      else if (!base && !word && !sign && !longs && !short && FIXED[v] && !(lookup(v))) { base = FIXED[v]; p++; }
+      else if (!base && !word && !sign && !longs && !short && lookup(v) && lookup(v).kind === 'typedef') { base = lookup(v).type; p++; }
+      else break;
+    }
+    if (!base) {
+      const u = sign === 'unsigned';
+      if (word === 'void') base = T.void;
+      else if (word === 'float') base = T.float;
+      else if (word === 'double') base = T.double;
+      else if (word === '_Bool' || word === 'bool') base = T.bool;
+      else if (word === 'char') base = u ? T.uchar : T.char;
+      else if (short) base = u ? T.ushort : T.short;
+      else if (longs) base = u ? T.ulong : T.long;
+      else if (word === 'int' || sign) base = u ? T.uint : T.int;
+      else throw CErr("unknown type name '" + peek().v + "'", line());
+    }
+    return {base, storage};
+  }
+  function structSpec(union) {
+    let name = null;
+    if (peek().k === 'id') name = next().v;
+    let t = name && (is('{') || is(';') ? scopes[scopes.length-1].tags.get(name) : lookupTag(name));
+    if (!t) { t = {k:'struct', name: name || '<anonymous>', union, fields:null, size:0, align:1}; if (name) scopes[scopes.length-1].tags.set(name, t); }
+    if (accept('{')) {
+      t.fields = new Map(); let off = 0, max = 0;
+      while (!accept('}')) {
+        const {base} = specifiers();
+        if (accept(';')) continue;
+        do {
+          const d = declarator(base);
+          if (d.type.k === 'struct' && !d.type.fields) throw CErr("field '" + d.name + "' has incomplete type", line());
+          if (!union) off = Math.ceil(off / d.type.align) * d.type.align;
+          t.fields.set(d.name, {type:d.type, off: union ? 0 : off});
+          if (!union) off += d.type.size; else max = Math.max(max, d.type.size);
+          t.align = Math.max(t.align, d.type.align);
+        } while (accept(','));
+        expect(';');
+      }
+      t.size = Math.ceil((union ? max : off) / t.align) * t.align;
+    }
+    return t;
+  }
+  function enumSpec() {
+    if (peek().k === 'id') next();
+    if (accept('{')) {
+      let v = 0;
+      while (!accept('}')) {
+        const n = next().v;
+        if (accept('=')) v = constExpr();
+        declare(n, {kind:'const', value: v++, type:T.int});
+        if (!accept(',')) { expect('}'); break; }
+      }
+    }
+    return T.int;
+  }
+  function declarator(base, abstract) {
+    let t = base;
+    while (accept('*')) { t = ptr(t); while (isId('const') || isId('volatile') || isId('restrict')) p++; }
+    let name = null, inner = null, params = null;
+    if (is('(') && (peek(1).v === '*' || peek(1).v === '(')) {
+      p++; const start = p; let depth = 1;
+      while (depth) { const x = next(); if (x.k === 'eof') throw CErr("expected ')'", x.line); if (x.v === '(' && x.k === 'p') depth++; if (x.v === ')' && x.k === 'p') depth--; }
+      inner = start;
+    } else if (peek().k === 'id' && !startsType()) name = next().v;
+    else if (peek().k === 'id' && !abstract && lookup(peek().v) && lookup(peek().v).kind === 'typedef') name = next().v;
+    const suffix = ty => {
+      if (accept('[')) {
+        let len = null;
+        if (!is(']')) { const e = assign(); const c = tryConst(e); len = c !== null ? c : {expr:e}; if (c !== null && c < 0) throw CErr('size of array is negative', line()); }
+        expect(']');
+        return arr(suffix(ty), len);
+      }
+      if (accept('(')) {
+        const ps = []; let variadic = false;
+        push();
+        if (isId('void') && peek(1).v === ')') p++;
+        if (!is(')')) do {
+          if (accept('...')) { variadic = true; break; }
+          const {base} = specifiers(); const d = declarator(base, true);
+          let pt = d.type;
+          if (pt.k === 'array') pt = ptr(pt.of); if (pt.k === 'func') pt = ptr(pt);
+          const sym = {kind:'var', name:d.name, type:pt, js:'p' + (uid++) + '_' + (d.name || ''), line: line()};
+          if (d.name) declare(d.name, sym);
+          ps.push(sym);
+        } while (accept(','));
+        expect(')'); pop();
+        params = params || ps;
+        return {k:'func', ret:ty, params:ps, variadic, size:4, align:4};
+      }
+      return ty;
+    };
+    t = suffix(t);
+    if (inner !== null) { const end = p; p = inner; const d = declarator(t, abstract); expect(')'); p = end; return d; }
+    return {name, type:t, params};
+  }
+  function typeName() { const {base} = specifiers(); return declarator(base, true).type; }
+ 
+  /* expressions */
+  const N = (op, o) => Object.assign({op, line: toks[Math.max(0,p-1)].line}, o);
+  function expr() { let e = assign(); while (accept(',')) e = N('comma', {a:e, b:assign()}); return e; }
+  function assign() {
+    const a = ternary();
+    const t = peek();
+    if (t.k === 'p' && ['=','+=','-=','*=','/=','%=','&=','|=','^=','<<=','>>='].includes(t.v)) { p++; return N('assign', {o: t.v.slice(0,-1), a, b: assign()}); }
+    return a;
+  }
+  function ternary() {
+    const c = binary(0);
+    if (accept('?')) { const a = expr(); expect(':'); return N('cond', {c, a, b: ternary()}); }
+    return c;
+  }
+  const PREC = [['||'],['&&'],['|'],['^'],['&'],['==','!='],['<','>','<=','>='],['<<','>>'],['+','-'],['*','/','%']];
+  function binary(level) {
+    if (level === PREC.length) return unary();
+    let a = binary(level+1);
+    while (peek().k === 'p' && PREC[level].includes(peek().v)) { const o = next().v; a = N('bin', {o, a, b: binary(level+1)}); }
+    return a;
+  }
+  function markAddr(e) { if (e.op === 'var') e.sym.addr = true; else if (e.op === 'member' && !e.arrow) markAddr(e.a); }
+  function unary() {
+    if (accept('++')) return N('pre', {o:'+', a:unary()});
+    if (accept('--')) return N('pre', {o:'-', a:unary()});
+    if (accept('&')) { const a = unary(); markAddr(a); return N('addr', {a}); }
+    if (accept('*')) return N('deref', {a:unary()});
+    for (const o of ['-','+','!','~']) if (accept(o)) return N('unary', {o, a:unary()});
+    if (isId('sizeof')) {
+      p++;
+      if (is('(') && startsType(1)) { p++; const t = typeName(); expect(')'); return N('sizeof', {t}); }
+      return N('sizeof', {a: unary()});
+    }
+    if (is('(') && startsType(1)) {
+      p++; const t = typeName(); expect(')');
+      if (is('{')) return N('compound', {t, init: initializer(), sym:{}});
+      return N('cast', {t, a: unary()});
+    }
+    return postfix();
+  }
+  function postfix() {
+    let e = primary();
+    for (;;) {
+      if (accept('[')) { const i = expr(); expect(']'); e = N('index', {a:e, i}); }
+      else if (accept('(')) {
+        const args = [];
+        if (!is(')')) do args.push(assign()); while (accept(','));
+        expect(')'); e = N('call', {f:e, args});
+        if (curFn) {
+          if (e.f.op === 'func') curFn.calls.add(e.f.name);
+          else if (e.f.op === 'lib') curFn.calls.add(e.f.name);
+          else curFn.indirect = true;
+        }
+      }
+      else if (accept('.')) e = N('member', {a:e, name: next().v, arrow:false});
+      else if (accept('->')) e = N('member', {a:e, name: next().v, arrow:true});
+      else if (accept('++')) e = N('post', {o:'+', a:e});
+      else if (accept('--')) e = N('post', {o:'-', a:e});
+      else return e;
+    }
+  }
+  function primary() {
+    const t = next();
+    if (t.k === 'num') {
+      if (t.isF) return N('num', {v:t.v, t: t.suf.includes('f') ? T.float : T.double});
+      const u = t.suf.includes('u'), l = t.suf.includes('l');
+      let ty = l ? (u ? T.ulong : T.long) : u ? (t.v <= 0xffffffffn ? T.uint : T.ulong) : (t.v <= 0x7fffffffn ? T.int : T.long);
+      return N('num', {v: ty.size === 8 ? t.v : Number(t.v), t:ty});
+    }
+    if (t.k === 'chr') return N('num', {v: (t.v << 24) >> 24, t:T.int});
+    if (t.k === 'str') { let s = t.v; while (peek().k === 'str') s += next().v; return N('str', {v:s}); }
+    if (t.k === 'id') {
+      const s = lookup(t.v);
+      if (s) {
+        if (s.kind === 'const') return N('num', {v:s.value, t:T.int});
+        if (s.kind === 'func') { if (!is('(')) s.fn.addressed = true; return N('func', {name:t.v}); }
+        if (s.kind === 'var') return N('var', {sym:s});
+      }
+      if (t.v === 'stdin' || t.v === 'stdout' || t.v === 'stderr') return N('num', {v: t.v === 'stdin' ? 0 : t.v === 'stdout' ? 1 : 2, t:T.int});
+      if (is('(')) return N('lib', {name:t.v, line:t.line});
+      throw CErr("'" + t.v + "' undeclared (first use in this function)", t.line);
+    }
+    if (t.k === 'p' && t.v === '(') { const e = expr(); expect(')'); return e; }
+    throw CErr("expected expression before '" + t.v + "'", t.line);
+  }
+  function tryConst(e) {
+    const f = x => {
+      switch (x.op) {
+        case 'num': return Number(x.v);
+        case 'sizeof': return x.t ? x.t.size : (x.a.op === 'var' && !isVLA(x.a.sym.type) ? x.a.sym.type.size : null);
+        case 'unary': { const a = f(x.a); return a === null ? null : x.o === '-' ? -a : x.o === '+' ? a : x.o === '!' ? +!a : ~a; }
+        case 'cast': return f(x.a);
+        case 'bin': {
+          const a = f(x.a), b = f(x.b); if (a === null || b === null) return null;
+          switch (x.o) { case '+': return a+b; case '-': return a-b; case '*': return a*b; case '/': return b ? Math.trunc(a/b) : null; case '%': return b ? a%b : null;
+            case '<<': return a<<b; case '>>': return a>>b; case '|': return a|b; case '&': return a&b; case '^': return a^b;
+            case '<': return +(a<b); case '>': return +(a>b); case '==': return +(a==b); case '!=': return +(a!=b); default: return null; }
+        }
+        default: return null;
+      }
+    };
+    return f(e);
+  }
+  function constExpr() { const l = line(); const v = tryConst(ternary()); if (v === null) throw CErr('expression is not constant', l); return v; }
+ 
+  /* initializers & declarations */
+  function initializer() {
+    if (accept('{')) {
+      const items = [];
+      while (!accept('}')) {
+        let des = null;
+        if (accept('.')) { des = next().v; expect('='); }
+        else if (accept('[')) { des = constExpr(); expect(']'); expect('='); }
+        items.push({des, v: initializer()});
+        if (!accept(',')) { expect('}'); break; }
+      }
+      return {list:items};
+    }
+    return {e: assign()};
+  }
+  function completeArray(t, init) {
+    if (t.k === 'array' && t.len === null && init) {
+      if (init.e && init.e.op === 'str') return arr(t.of, init.e.v.length + 1);
+      if (init.list) {
+        let n = 0, i = 0;
+        const flat = isAgg(t.of) && init.list.every(x => !x.v.list && !(x.v.e && x.v.e.op === 'str'));
+        for (const it of init.list) { if (typeof it.des === 'number') i = it.des; i++; n = Math.max(n, i); }
+        if (flat) n = Math.ceil(n / (t.of.k === 'array' ? t.of.len : t.of.fields.size));
+        return arr(t.of, n);
+      }
+    }
+    return t;
+  }
+  function declaration(isGlobal) {
+    const l = line();
+    const {base, storage} = specifiers();
+    const out = [];
+    if (accept(';')) return out;
+    do {
+      const d = declarator(base);
+      if (!d.name) throw CErr('expected identifier before \'' + peek().v + '\'', line());
+      if (storage === 'typedef') { declare(d.name, {kind:'typedef', type:d.type}); continue; }
+      if (d.type.k === 'func') {
+        let f = funcs.get(d.name);
+        if (!f) { f = {name:d.name, type:d.type, body:null, calls:new Set(), line:l}; funcs.set(d.name, f); }
+        scopes[0].vars.set(d.name, {kind:'func', fn:f});
+        continue;
+      }
+      if (scopes[scopes.length-1].vars.has(d.name) && !isGlobal) throw CErr("redefinition of '" + d.name + "'", line());
+      const sym = {kind:'var', name:d.name, type:d.type, js:'v' + (uid++) + '_' + d.name, global: isGlobal || storage === 'static'};
+      declare(d.name, sym);
+      let init = null;
+      if (accept('=')) init = initializer();
+      sym.type = completeArray(sym.type, init);
+      if (sym.type.k === 'array' && sym.type.len === null) throw CErr("array size missing in '" + d.name + "'", l);
+      if (sym.type.k === 'struct' && !sym.type.fields) throw CErr("storage size of '" + d.name + "' isn't known", l);
+      if (sym.type === T.void) throw CErr("variable '" + d.name + "' declared void", l);
+      if (sym.global) { globals.push({sym, init, line:l}); if (curFn) out.push({sym, init:null, isStatic:true}); }
+      else out.push({sym, init});
+    } while (accept(','));
+    expect(';');
+    return out;
+  }
+ 
+  /* statements */
+  function statement() {
+    const l = line(), t = peek();
+    const S = (s, o) => Object.assign({s, line:l}, o);
+    if (accept('{')) {
+      push(); const body = [];
+      while (!accept('}')) { if (peek().k === 'eof') throw CErr("expected '}' at end of input", line()); body.push(statement()); }
+      pop(); return S('block', {body});
+    }
+    if (accept(';')) return S('empty');
+    if (startsType() && peek(1).v !== ':') return S('decl', {decls: declaration(false)});
+    if (t.k === 'id') {
+      if (t.v === 'if') { p++; expect('('); const c = expr(); expect(')'); const a = statement(); let b = null; if (isId('else')) { p++; b = statement(); } return S('if', {c,a,b}); }
+      if (t.v === 'while') { p++; expect('('); const c = expr(); expect(')'); return S('while', {c, body:statement()}); }
+      if (t.v === 'do') { p++; const body = statement(); if (!isId('while')) throw CErr("expected 'while' after do body", line()); p++; expect('('); const c = expr(); expect(')'); expect(';'); return S('do', {c, body}); }
+      if (t.v === 'for') {
+        p++; expect('('); push();
+        let init = null;
+        if (startsType()) init = S('decl', {decls: declaration(false)});
+        else { if (!is(';')) init = S('expr', {e:expr()}); expect(';'); }
+        const c = is(';') ? null : expr(); expect(';');
+        const inc = is(')') ? null : expr(); expect(')');
+        const body = statement(); pop();
+        return S('for', {init, c, inc, body});
+      }
+      if (t.v === 'switch') { p++; expect('('); const c = expr(); expect(')'); return S('switch', {c, body:statement()}); }
+      if (t.v === 'case') { p++; const v = constExpr(); expect(':'); return S('case', {v}); }
+      if (t.v === 'default') { p++; expect(':'); return S('case', {v:null}); }
+      if (t.v === 'break') { p++; expect(';'); return S('break'); }
+      if (t.v === 'continue') { p++; expect(';'); return S('continue'); }
+      if (t.v === 'return') { p++; const e = is(';') ? null : expr(); expect(';'); return S('return', {e}); }
+      if (t.v === 'goto') throw CErr("'goto' is not supported by the offline C engine", l);
+      if (t.v === 'else') throw CErr("'else' without a previous 'if'", l);
+    }
+    const e = expr(); expect(';');
+    return S('expr', {e});
+  }
+ 
+  while (peek().k !== 'eof') {
+    if (accept(';')) continue;
+    const save = p, saveUid = uid;
+    const {base, storage} = specifiers();
+    if (storage !== 'typedef' && !is(';')) {
+      const d = declarator(base);
+      if (d.type.k === 'func' && is('{')) {
+        let f = funcs.get(d.name);
+        if (f && f.body) throw CErr("redefinition of '" + d.name + "'", line());
+        if (!f) { f = {name:d.name, calls:new Set(), line: line()}; funcs.set(d.name, f); }
+        f.type = d.type; f.calls = new Set();
+        scopes[0].vars.set(d.name, {kind:'func', fn:f});
+        curFn = f; push();
+        for (const s of d.type.params) if (s.name) declare(s.name, s);
+        f.body = statement();
+        pop(); curFn = null;
+        continue;
+      }
+    }
+    p = save; uid = saveUid;
+    declaration(true);
+  }
+  return {funcs, globals};
+}
+ 
+/* ---------- code generation ---------- */
+function generate(prog) {
+  const {funcs, globals} = prog;
+  const strings = new Map(); let staticTop = 1024;
+  const alloc = (size, align) => { staticTop = Math.ceil(staticTop / Math.max(1,align)) * Math.max(1,align); const a = staticTop; staticTop += size; return a; };
+  const strInit = [];
+  const strAddr = s => { if (!strings.has(s)) { const a = alloc(s.length*3 + 1, 1); strings.set(s, a); strInit.push('$putStr(' + a + ',' + JSON.stringify(s) + ');'); } return strings.get(s); };
+  const fnList = [...funcs.values()];
+  const fnIndex = new Map(fnList.map((f,i) => [f.name, i+1]));
+  const INPUT = new Set(['scanf','getchar','gets','fgets','getch','getche','fgetc','getc','fscanf','qsort','bsearch','sleep','usleep']);
+  for (const f of fnList) f.gen = !!(f.addressed || f.indirect || [...f.calls].some(n => INPUT.has(n) && !funcs.has(n)) || f.name === 'main');
+  for (let changed = true; changed;) { changed = false; for (const f of fnList) if (!f.gen && [...f.calls].some(n => funcs.get(n) && funcs.get(n).gen)) f.gen = changed = true; }
+ 
+  let fn = null, tmp = 0, temps = [], usesStack = false, inGlobal = false;
+  const temp = () => { const n = 't' + (tmp++); temps.push(n); return n; };
+  const err = (m, e) => CErr(m, e && e.line);
+  const tn = t => t.k === 'int' ? t.name : t.k === 'float' ? (t.size === 4 ? 'float' : 'double') : t.k === 'ptr' ? tn(t.to) + ' *' : t.k === 'struct' ? (t.union ? 'union ' : 'struct ') + t.name : t.k === 'array' ? tn(t.of) + '[]' : t.k;
+  const sizeCode = t => t.k === 'array' ? (typeof t.len === 'number' ? (isVLA(t.of) ? '(' + t.len + '*' + sizeCode(t.of) + ')' : String(t.size)) : '(' + t.lenVar + '*' + sizeCode(t.of) + ')') : String(t.size);
+  const decay = t => t.k === 'array' ? ptr(t.of) : t.k === 'func' ? ptr(t) : t;
+  const loadFn = t => t.k === 'ptr' ? '$lu32' : t.k === 'float' ? (t.size === 4 ? '$lf' : '$ld') : t.size === 1 ? (t.signed ? '$li8' : '$lu8') : t.size === 2 ? (t.signed ? '$li16' : '$lu16') : t.size === 4 ? (t.signed ? '$li32' : '$lu32') : (t.signed ? '$li64' : '$lu64');
+  const storeFn = t => t.k === 'ptr' ? '$s32' : t.k === 'float' ? (t.size === 4 ? '$sf' : '$sd') : t.size === 1 ? '$s8' : t.size === 2 ? '$s16' : t.size === 4 ? '$s32' : '$s64';
+ 
+  function conv(c, from, to) {
+    from = decay(from);
+    if (to.k === 'void') return c;
+    if (to.k === 'struct') { if (from !== to) throw CErr('incompatible types (struct)'); return c; }
+    if (from.k === 'void') throw CErr('void value not ignored as it ought to be');
+    if (from.k === 'struct') throw CErr('cannot convert a struct to ' + tn(to));
+    if (to.k === 'ptr' || to.k === 'func') return is64(from) ? 'Number(' + c + ')' : from.k === 'float' ? '$trunc(' + c + ')' : '((' + c + ')>>>0)';
+    if (to.k === 'float') { const n = is64(from) ? 'Number(' + c + ')' : '(' + c + ')'; return to.size === 4 ? 'Math.fround(' + n + ')' : n; }
+    if (to === T.bool) return '((' + c + ')?1:0)';
+    if (is64(to)) {
+      if (is64(from)) return from.signed === to.signed ? c : (to.signed ? 'BigInt.asIntN(64,' : 'BigInt.asUintN(64,') + c + ')';
+      const b = from.k === 'float' ? '$f2big(' + c + ')' : 'BigInt(' + c + ')';
+      return to.signed ? b : 'BigInt.asUintN(64,' + b + ')';
+    }
+    let n = c;
+    if (is64(from)) n = 'Number(BigInt.asIntN(32,' + c + '))';
+    else if (from.k === 'float') n = '$trunc(' + c + ')';
+    else if (from.k === 'int' && (from.size < to.size && (from.signed === to.signed || to.signed) || from.size === to.size && from.signed === to.signed)) return c;
+    if (to.size === 4) return to.signed ? '((' + n + ')|0)' : '((' + n + ')>>>0)';
+    if (to.size === 2) return to.signed ? '((' + n + ')<<16>>16)' : '((' + n + ')&65535)';
+    return to.signed ? '((' + n + ')<<24>>24)' : '((' + n + ')&255)';
+  }
+  const promote = t => t.k === 'int' && t.size < 4 ? T.int : t;
+  function usual(a, b) {
+    if (a.k === 'float' || b.k === 'float') return (a.k === 'float' && a.size === 8) || (b.k === 'float' && b.size === 8) ? T.double : T.float;
+    a = promote(a); b = promote(b);
+    if (a.size === 8 || b.size === 8) return (a.size === 8 && !a.signed) || (b.size === 8 && !b.signed) ? T.ulong : T.long;
+    return !a.signed || !b.signed ? T.uint : T.int;
+  }
+  const truth = x => is64(x.t) ? '(' + x.c + '!==0n)' : '(' + x.c + ')';
+  const cond = e => { const x = val(e); if (x.t.k === 'struct' || x.t.k === 'void') throw err('used ' + tn(x.t) + ' value where a scalar is required', e); return truth(x); };
+ 
+  function arith(o, a, b, e) {
+    const at = decay(a.t), bt = decay(b.t);
+    const cmp = ['==','!=','<','>','<=','>='].includes(o);
+    if (at.k === 'ptr' || bt.k === 'ptr') {
+      if (cmp) return {c: '(' + conv(a.c, at, T.uint) + (o === '==' ? '===' : o === '!=' ? '!==' : o) + conv(b.c, bt, T.uint) + '?1:0)', t:T.int};
+      if (o === '+' && at.k !== 'ptr') return arith(o, b, a, e);
+      if (o === '-' && at.k === 'ptr' && bt.k === 'ptr') return {c: '(((' + a.c + ')-(' + b.c + '))/' + sizeCode(at.to) + '|0)', t:T.int};
+      if ((o === '+' || o === '-') && at.k === 'ptr' && bt.k === 'int') return {c: '((' + a.c + o + conv(b.c, bt, T.int) + '*' + sizeCode(at.to) + ')>>>0)', t:at};
+      throw err('invalid operands to binary ' + o, e);
+    }
+    if (!isNum(at) || !isNum(bt)) throw err('invalid operands to binary ' + o + ' (have ' + tn(at) + ' and ' + tn(bt) + ')', e);
+    if (o === '<<' || o === '>>') {
+      const t = promote(at);
+      if (t.k !== 'int' || bt.k !== 'int') throw err('invalid operands to binary ' + o, e);
+      if (is64(t)) return {c: (t.signed ? 'BigInt.asIntN' : 'BigInt.asUintN') + '(64,' + conv(a.c, at, t) + o + '(' + conv(b.c, bt, T.long) + '&63n))', t};
+      const x = conv(a.c, at, t), s = conv(b.c, bt, T.int);
+      return {c: t.signed ? '(' + x + o + s + ')' : '((' + x + (o === '>>' ? '>>>' : o) + s + ')>>>0)', t};
+    }
+    const t = usual(at, bt), x = conv(a.c, at, t), y = conv(b.c, bt, t);
+    if (cmp) return {c: '(' + x + (o === '==' ? '===' : o === '!=' ? '!==' : o) + y + '?1:0)', t:T.int};
+    if (t.k === 'float') {
+      if (!['+','-','*','/'].includes(o)) throw err('invalid operands to binary ' + o, e);
+      return {c: t.size === 4 ? 'Math.fround(' + x + o + y + ')' : '(' + x + o + y + ')', t};
+    }
+    let c;
+    if (is64(t)) {
+      const w = t.signed ? 'BigInt.asIntN(64,' : 'BigInt.asUintN(64,';
+      c = o === '/' ? w + '$ldiv(' + x + ',' + y + '))' : o === '%' ? w + '$lmod(' + x + ',' + y + '))' : w + x + o + y + ')';
+    } else {
+      const w = v => t.signed ? '((' + v + ')|0)' : '((' + v + ')>>>0)';
+      c = o === '*' ? w('Math.imul(' + x + ',' + y + ')') : o === '/' ? w('$idiv(' + x + ',' + y + ')') : o === '%' ? w('$imod(' + x + ',' + y + ')') : w(x + o + y);
+    }
+    return {c, t};
+  }
+ 
+  /* lvalue: {v: jsName} or {a: addrCode} */
+  function lval(e) {
+    switch (e.op) {
+      case 'var': {
+        const s = e.sym;
+        if (s.mem === undefined) throw err("'" + s.name + "' used before declaration", e);
+        return s.mem ? {a: s.global ? String(s.address) : s.js, t:s.type} : {v:s.js, t:s.type};
+      }
+      case 'deref': { const x = val(e.a); if (x.t.k !== 'ptr') throw err("invalid type argument of unary '*' (have " + tn(x.t) + ')', e); return {a:x.c, t:x.t.to}; }
+      case 'index': {
+        let a = val(e.a), i = val(e.i);
+        if (i.t.k === 'ptr') [a, i] = [i, a];
+        if (a.t.k !== 'ptr') throw err('subscripted value is neither array nor pointer', e);
+        if (i.t.k !== 'int') throw err('array subscript is not an integer', e);
+        return {a: '(' + a.c + '+' + conv(i.c, i.t, T.int) + '*' + sizeCode(a.t.to) + ')', t:a.t.to};
+      }
+      case 'member': {
+        let base, st;
+        if (e.arrow) { const x = val(e.a); if (x.t.k !== 'ptr' || x.t.to.k !== 'struct') throw err("invalid type argument of '->' (have " + tn(x.t) + ')', e); base = x.c; st = x.t.to; }
+        else { const x = val(e.a); if (x.t.k !== 'struct') throw err("request for member '" + e.name + "' in something not a structure or union", e); base = x.c; st = x.t; }
+        const f = st.fields && st.fields.get(e.name);
+        if (!f) throw err(tn(st) + " has no member named '" + e.name + "'", e);
+        return {a: f.off ? '(' + base + '+' + f.off + ')' : base, t:f.type};
+      }
+      case 'str': return {a: String(strAddr(e.v)), t: arr(T.char, e.v.length+1)};
+      case 'compound': {
+        const t = completeArray2(e.t, e.init);
+        usesStack = true; const n = temp();
+        return {a: '(' + n + '=$salloc(' + t.size + '),' + initCode(t, n, e.init).concat(n).join(',') + ')', t};
+      }
+      default: throw err('lvalue required (cannot assign to this expression)', e);
+    }
+  }
+  function completeArray2(t, init) { return t.k === 'array' && t.len === null && init.list ? arr(t.of, init.list.length) : t; }
+  function load(lv) {
+    const t = lv.t;
+    if (lv.v) return {c: lv.v, t: decay(t)};
+    if (t.k === 'array') return {c: lv.a, t: ptr(t.of)};
+    if (t.k === 'struct') return {c: lv.a, t};
+    if (t.k === 'func') return {c: lv.a, t: ptr(t)};
+    return {c: loadFn(t) + '(' + lv.a + ')', t};
+  }
+  const store = (lv, c) => lv.v ? '(' + lv.v + '=' + c + ')' : storeFn(lv.t) + '(' + lv.a + ',' + c + ')';
+ 
+  function val(e) {
+    switch (e.op) {
+      case 'num': return {c: is64(e.t) ? e.v + 'n' : e.t.k === 'int' ? '(' + e.v + ')' : '(' + (Number.isFinite(e.v) ? e.v : 'Infinity') + ')', t:e.t};
+      case 'var': case 'index': case 'member': case 'str': case 'compound': return load(lval(e));
+      case 'deref': { const x = val(e.a); if (x.t.k === 'ptr' && x.t.to.k === 'func') return x; return load(lval(e)); }
+      case 'func': return {c: String(fnIndex.get(e.name)), t: ptr(funcs.get(e.name).type)};
+      case 'addr': {
+        if (e.a.op === 'func') return val(e.a);
+        const lv = lval(e.a);
+        if (lv.v) throw err('cannot take address of this expression', e);
+        return {c: lv.a, t: ptr(lv.t)};
+      }
+      case 'comma': { const a = val(e.a), b = val(e.b); return {c: '(' + a.c + ',' + b.c + ')', t:b.t}; }
+      case 'assign': {
+        const lv = lval(e.a);
+        if (lv.t.k === 'array') throw err('assignment to expression with array type', e);
+        let rhs = val(e.b);
+        if (!e.o) {
+          if (lv.t.k === 'struct') { if (rhs.t !== lv.t) throw err('incompatible types when assigning to ' + tn(lv.t), e); return {c: '$copy(' + lv.a + ',' + rhs.c + ',' + lv.t.size + ')', t:lv.t}; }
+          if (lv.t.k === 'ptr' && rhs.t.k === 'float') throw err('incompatible types when assigning a number to a pointer', e);
+          return {c: store(lv, conv(rhs.c, rhs.t, lv.t)), t:lv.t};
+        }
+        if (lv.v) { const r = arith(e.o, {c:lv.v, t:lv.t}, rhs, e); return {c: store(lv, conv(r.c, r.t, lv.t)), t:lv.t}; }
+        const n = temp(), at = {a:n, t:lv.t};
+        const r = arith(e.o, load(at), rhs, e);
+        return {c: '(' + n + '=' + lv.a + ',' + store(at, conv(r.c, r.t, lv.t)) + ')', t:lv.t};
+      }
+      case 'pre': case 'post': {
+        let lv = lval(e.a), pre = '';
+        if (lv.t.k === 'array' || lv.t.k === 'struct') throw err("wrong type argument to " + e.o + e.o, e);
+        if (!lv.v) { const n = temp(); pre = n + '=' + lv.a + ','; lv = {a:n, t:lv.t}; }
+        const cur = load(lv), one = {c:'(1)', t:T.int};
+        const nv = arith(e.o, cur, one, e);
+        const set = store(lv, conv(nv.c, nv.t, lv.t));
+        if (e.op === 'pre') return {c: '(' + pre + set + ')', t:lv.t};
+        const old = temp();
+        return {c: '(' + pre + old + '=' + cur.c + ',' + set + ',' + old + ')', t:lv.t};
+      }
+      case 'bin': {
+        if (e.o === '&&' || e.o === '||') return {c: '((' + cond(e.a) + e.o + cond(e.b) + ')?1:0)', t:T.int};
+        return arith(e.o, val(e.a), val(e.b), e);
+      }
+      case 'unary': {
+        if (e.o === '!') return {c: '(' + cond(e.a) + '?0:1)', t:T.int};
+        const x = val(e.a), t = promote(x.t);
+        if (!isNum(t) || (e.o === '~' && t.k !== 'int')) throw err('wrong type argument to unary ' + e.o, e);
+        const v = conv(x.c, x.t, t);
+        if (e.o === '+') return {c:v, t};
+        if (t.k === 'float') return {c: '(-' + v + ')', t};
+        if (is64(t)) return {c: (t.signed ? 'BigInt.asIntN' : 'BigInt.asUintN') + '(64,' + e.o + v + ')', t};
+        return {c: t.signed ? '((' + e.o + v + ')|0)' : '((' + e.o + v + ')>>>0)', t};
+      }
+      case 'cond': {
+        const c = cond(e.c), a = val(e.a), b = val(e.b);
+        let t;
+        if (isNum(a.t) && isNum(b.t)) t = usual(a.t, b.t); else t = a.t.k === 'ptr' ? a.t : b.t.k === 'ptr' ? b.t : a.t;
+        return {c: '(' + c + '?' + conv(a.c, a.t, t) + ':' + conv(b.c, b.t, t) + ')', t};
+      }
+      case 'cast': { const x = val(e.a); return {c: conv(x.c, x.t, e.t), t:e.t}; }
+      case 'sizeof': {
+        let t = e.t;
+        if (!t) {
+          const a = e.a;
+          if (a.op === 'str') t = arr(T.char, a.v.length+1);
+          else if (['var','index','member','deref'].includes(a.op)) t = lval(a).t;
+          else t = val(a).t;
+        }
+        return {c: '((' + sizeCode(t) + ')>>>0)', t:T.uint};
+      }
+      case 'call': return call(e);
+      case 'lib': throw err("'" + e.name + "' undeclared", e);
+    }
+    throw err('unsupported expression', e);
+  }
+ 
+  function call(e) {
+    const f = e.f;
+    if (f.op === 'lib') {
+      const sig = LIB[f.name];
+      if (!sig) throw err("undefined reference to '" + f.name + "'", e);
+      const [ret, params, flags] = sig;
+      if (e.args.length < params.length || (!flags.includes('v') && e.args.length > params.length)) throw err((e.args.length < params.length ? 'too few' : 'too many') + " arguments to function '" + f.name + "'", e);
+      const args = e.args.map((a, i) => {
+        const x = val(a);
+        if (i < params.length) {
+          if (params[i].k === 'ptr' && x.t.k !== 'ptr' && !(x.t.k === 'int' && a.op === 'num')) throw err("passing argument " + (i+1) + " of '" + f.name + "' makes pointer from " + tn(x.t) + " without a cast", e);
+          return conv(x.c, x.t, params[i]);
+        }
+        const t = x.t.k === 'float' ? T.double : promote(x.t);
+        if (x.t.k === 'struct') throw err('cannot pass a struct to ' + f.name, e);
+        return conv(x.c, x.t, t);
+      });
+      const fixed = args.slice(0, params.length), rest = args.slice(params.length);
+      if (flags.includes('v')) fixed.push('[' + rest.join(',') + ']');
+      const name = '$L.' + f.name;
+      return {c: flags.includes('g') ? '(yield* ' + name + '(' + fixed.join(',') + '))' : name + '(' + fixed.join(',') + ')', t:ret};
+    }
+    let ft, callee, gen;
+    if (f.op === 'func') {
+      const fd = funcs.get(f.name);
+      if (!fd.body) {
+        if (LIB[f.name]) { return call(Object.assign({}, e, {f:{op:'lib', name:f.name}})); }
+        throw err("undefined reference to '" + f.name + "'", e);
+      }
+      ft = fd.type; callee = 'f_' + f.name; gen = fd.gen;
+    } else {
+      const x = val(f);
+      if (x.t.k !== 'ptr' || x.t.to.k !== 'func') throw err('called object is not a function', e);
+      ft = x.t.to; callee = '$fn(' + x.c + ')'; gen = true;
+    }
+    if (e.args.length < ft.params.length || (!ft.variadic && e.args.length > ft.params.length)) throw err((e.args.length < ft.params.length ? 'too few' : 'too many') + " arguments to function '" + (f.name || 'pointer') + "'", e);
+    const args = e.args.slice(0, ft.params.length).map((a, i) => {
+      const x = val(a), pt = ft.params[i].type;
+      if (pt.k === 'ptr' && x.t.k !== 'ptr' && !(a.op === 'num')) throw err('passing argument ' + (i+1) + ' makes pointer from ' + tn(x.t) + ' without a cast', e);
+      return conv(x.c, x.t, pt);
+    });
+    let c = callee + '(' + args.join(',') + ')';
+    if (gen) c = '(yield* ' + c + ')';
+    if (ft.ret.k === 'struct') { usesStack = true; c = '$dup(' + c + ',' + ft.ret.size + ')'; }
+    return {c, t:ft.ret};
+  }
+ 
+  function initCode(t, addr, init, out = []) {
+    const at = off => off ? '(' + addr + '+' + off + ')' : String(addr);
+    const one = (ty, off, node) => {
+      if (ty.k === 'array' && node.e && node.e.op === 'str' && ty.of.size === 1) { out.push('$putStr(' + at(off) + ',' + JSON.stringify(node.e.v.slice(0, ty.len)) + (node.e.v.length >= ty.len ? ',true' : '') + ')'); return; }
+      if (node.list) {
+        if (ty.k === 'array') {
+          let i = 0;
+          if (isAgg(ty.of) && node.list.every(x => !x.v.list && !(x.v.e && x.v.e.op === 'str'))) { flat(ty, off, node.list.slice(), 0); return; }
+          for (const it of node.list) { if (typeof it.des === 'number') i = it.des; if (i >= ty.len) throw CErr('excess elements in array initializer'); one(ty.of, off + i*ty.of.size, it.v); i++; }
+        } else if (ty.k === 'struct') {
+          const fs = [...ty.fields.entries()]; let i = 0;
+          for (const it of node.list) { if (typeof it.des === 'string') i = fs.findIndex(x => x[0] === it.des); if (i < 0 || i >= fs.length) throw CErr('excess elements in struct initializer'); one(fs[i][1].type, off + fs[i][1].off, it.v); i++; }
+        } else if (node.list.length) one(ty, off, node.list[0].v);
+        return;
+      }
+      const x = val(node.e);
+      if (ty.k === 'struct') { out.push('$copy(' + at(off) + ',' + x.c + ',' + ty.size + ')'); return; }
+      if (ty.k === 'array') throw CErr('invalid array initializer', node.e.line);
+      out.push(storeFn(ty) + '(' + at(off) + ',' + conv(x.c, x.t, ty) + ')');
+    };
+    const flat = (ty, off, items, depth) => {
+      const leaves = [];
+      const walk = (ty, off) => {
+        if (ty.k === 'array') for (let i = 0; i < ty.len; i++) walk(ty.of, off + i*ty.of.size);
+        else if (ty.k === 'struct') for (const f of ty.fields.values()) walk(f.type, off + f.off);
+        else leaves.push([ty, off]);
+      };
+      walk(ty, off);
+      if (items.length > leaves.length) throw CErr('excess elements in initializer');
+      items.forEach((it, i) => one(leaves[i][0], leaves[i][1], it.v));
+    };
+    one(t, 0, init);
+    return out;
+  }
+ 
+  function vlaSetup(t, out) {
+    if (t.k === 'ptr') return vlaSetup(t.to, out);
+    if (t.k !== 'array') return;
+    vlaSetup(t.of, out);
+    if (t.len && typeof t.len === 'object') { const x = val(t.len.expr); t.lenVar = 'n' + (tmp++); out.push('let ' + t.lenVar + '=$arrlen(' + conv(x.c, x.t, T.int) + ');'); }
+  }
+ 
+  function declCode(d) {
+    const s = d.sym;
+    if (d.isStatic) return '';
+    s.mem = isAgg(s.type) || !!s.addr;
+    const out = [];
+    vlaSetup(s.type, out);
+    if (s.mem) {
+      usesStack = true;
+      out.push('let ' + s.js + '=$salloc(' + sizeCode(s.type) + ');');
+      if (d.init) {
+        if (isVLA(s.type)) throw CErr('variable-sized object may not be initialized');
+        if (s.type.k === 'struct' && d.init.e) { const x = val(d.init.e); if (x.t !== s.type) throw CErr('invalid initializer'); out.push('$copy(' + s.js + ',' + x.c + ',' + s.type.size + ');'); }
+        else out.push(initCode(s.type, s.js, d.init).join(';') + ';');
+      }
+    } else {
+      let v = is64(s.type) ? '0n' : '0';
+      if (d.init) {
+        const node = d.init.list ? d.init.list[0] && d.init.list[0].v : d.init;
+        if (node) { const x = val(node.e); if (s.type.k === 'ptr' && x.t.k === 'float') throw CErr('invalid initializer'); v = conv(x.c, x.t, s.type); }
+      }
+      out.push('let ' + s.js + '=' + v + ';');
+    }
+    return out.join('');
+  }
+ 
+  function stmt(n) {
+    try { return stmt2(n); }
+    catch (e) { if (e.compile && !e.cline) e.cline = n.line; throw e; }
+  }
+  function stmt2(n) {
+    switch (n.s) {
+      case 'block': return '{' + n.body.map(stmt).join('\n') + '}';
+      case 'empty': return ';';
+      case 'decl': return n.decls.map(declCode).join('');
+      case 'expr': return val(n.e).c + ';';
+      case 'if': return 'if(' + cond(n.c) + '){' + stmt(n.a) + '}' + (n.b ? 'else{' + stmt(n.b) + '}' : '');
+      case 'while': return 'while(' + cond(n.c) + '){$tick();' + stmt(n.body) + '}';
+      case 'do': return 'do{$tick();' + stmt(n.body) + '}while(' + cond(n.c) + ');';
+      case 'for': {
+        const init = n.init ? stmt(n.init) : '';
+        return '{' + init + 'for(;' + (n.c ? cond(n.c) : '') + ';' + (n.inc ? val(n.inc).c : '') + '){$tick();' + stmt(n.body) + '}}';
+      }
+      case 'switch': {
+        const x = val(n.c);
+        if (x.t.k !== 'int') throw err('switch quantity not an integer', n);
+        const items = n.body.s === 'block' ? n.body.body : [n.body];
+        const pre = []; const body = [];
+        for (const it of items) {
+          if (it.s === 'case') body.push(it.v === null ? 'default:' : 'case ' + it.v + (is64(x.t) ? 'n' : '') + ':');
+          else if (it.s === 'decl') {
+            for (const d of it.decls) {
+              if (d.isStatic) continue;
+              const code = declCode({sym:d.sym, init:null}); pre.push(code);
+              if (d.init) body.push(val({op:'assign', o:'', a:{op:'var', sym:d.sym, line:it.line}, b:d.init.e, line:it.line}).c + ';');
+            }
+          } else body.push(stmt(it));
+        }
+        return '{' + pre.join('') + 'switch(' + x.c + '){' + body.join('\n') + '}}';
+      }
+      case 'case': throw err('case label not within a switch statement (nested case labels are not supported)', n);
+      case 'break': return 'break;';
+      case 'continue': return 'continue;';
+      case 'return': {
+        const rt = fn.type.ret;
+        if (!n.e) return 'return 0;';
+        const x = val(n.e);
+        if (rt === T.void) return x.c + ';return;';
+        return 'return ' + conv(x.c, x.t, rt) + ';';
+      }
+    }
+  }
+ 
+  /* globals */
+  const gcode = [];
+  for (const g of globals) {
+    const s = g.sym; s.mem = true;
+    if (isVLA(s.type)) throw CErr("variably modified '" + s.name + "' at file scope (size must be a constant)", g.line);
+    s.address = alloc(s.type.size || 1, Math.max(4, s.type.align));
+  }
+  inGlobal = true;
+  for (const g of globals) if (g.init) {
+    try {
+      if (g.sym.type.k === 'struct' && g.init.e) { gcode.push('$copy(' + g.sym.address + ',' + val(g.init.e).c + ',' + g.sym.type.size + ');'); continue; }
+      gcode.push(initCode(g.sym.type, g.sym.address, g.init).join(';') + ';');
+    } catch (e) { if (e.compile && !e.cline) e.cline = g.line; throw e; }
+  }
+  const gtemps = temps.slice(); temps = []; inGlobal = false;
+ 
+  const out = [];
+  for (const f of fnList) {
+    if (!f.body) continue;
+    fn = f; temps = []; usesStack = false;
+    const pre = [];
+    const params = f.type.params.map((s, i) => {
+      if (!s.name) return 'u' + i;
+      s.mem = !!s.addr || s.type.k === 'struct';
+      if (s.mem) { usesStack = true; const a = 'm' + s.js; pre.push('const ' + a + '=$salloc(' + s.type.size + ');' + (s.type.k === 'struct' ? '$copy(' + a + ',' + s.js + ',' + s.type.size + ');' : storeFn(s.type) + '(' + a + ',' + s.js + ');')); return s.js; }
+      return s.js;
+    });
+    for (const s of f.type.params) if (s.name) vlaSetup(s.type, pre);
+    /* memory-backed parameters are addressed through their copy */
+    const renamed = [];
+    for (const s of f.type.params) if (s.name && s.mem) { renamed.push([s, s.js]); s.js = 'm' + s.js; }
+    let body = f.body.body.map(stmt).join('\n');
+    for (const [s, j] of renamed) s.js = j;
+    if (f.name === 'main') body += '\nreturn 0;';
+    const t = temps.length ? 'let ' + temps.join(',') + ';' : '';
+    const inner = t + pre.join('') + '\n' + body;
+    out.push('function' + (f.gen ? '*' : '') + ' f_' + f.name + '(' + params.join(',') + '){$enter();const $f=$mark();try{\n' + inner + '\n}finally{$leave($f);}}');
+  }
+  const main = funcs.get('main');
+  if (!main || !main.body) throw CErr("undefined reference to 'main'", 1);
+  const table = '[null,' + fnList.map(f => f.body ? 'f_' + f.name : 'null').join(',') + ']';
+  const margs = main.type.params.map(() => '0').join(',');
+  const code = out.join('\n') + '\n$setTable(' + table + ');\n' + strInit.join('') + '\n' + (gtemps.length ? 'let ' + gtemps.join(',') + ';' : '') +
+    'return function*(){' + gcode.join('') + 'return yield* f_main(' + margs + ');};';
+  return {code, staticTop};
+}
+ 
+/* ---------- library signatures: [return, params, flags v=variadic g=generator] ---------- */
+const P = ptr(T.void), S = ptr(T.char), V = T.void, i = T.int, d = T.double, u = T.uint;
+const LIB = {
+  printf:[i,[S],'v'], fprintf:[i,[i,S],'v'], sprintf:[i,[S,S],'v'], snprintf:[i,[S,u,S],'v'], puts:[i,[S],''], putchar:[i,[i],''], putc:[i,[i,i],''], fputc:[i,[i,i],''], fputs:[i,[S,i],''],
+  scanf:[i,[S],'vg'], fscanf:[i,[i,S],'vg'], sscanf:[i,[S,S],'v'], getchar:[i,[],'g'], getch:[i,[],'g'], getche:[i,[],'g'], getc:[i,[i],'g'], fgetc:[i,[i],'g'], gets:[S,[S],'g'], fgets:[S,[S,i,i],'g'], fflush:[i,[i],''],
+  strlen:[u,[S],''], strcpy:[S,[S,S],''], strncpy:[S,[S,S,u],''], strcat:[S,[S,S],''], strncat:[S,[S,S,u],''], strcmp:[i,[S,S],''], strncmp:[i,[S,S,u],''], strcmpi:[i,[S,S],''], stricmp:[i,[S,S],''],
+  strchr:[S,[S,i],''], strrchr:[S,[S,i],''], strstr:[S,[S,S],''], strtok:[S,[S,S],''], strrev:[S,[S],''], strupr:[S,[S],''], strlwr:[S,[S],''], strdup:[S,[S],''],
+  memset:[P,[P,i,u],''], memcpy:[P,[P,P,u],''], memmove:[P,[P,P,u],''], memcmp:[i,[P,P,u],''],
+  malloc:[P,[u],''], calloc:[P,[u,u],''], realloc:[P,[P,u],''], free:[V,[P],''],
+  atoi:[i,[S],''], atol:[T.long,[S],''], atoll:[T.long,[S],''], atof:[d,[S],''], abs:[i,[i],''], labs:[T.long,[T.long],''], llabs:[T.long,[T.long],''],
+  rand:[i,[],''], srand:[V,[u],''], time:[T.long,[P],''], clock:[i,[],''], exit:[V,[i],''], abort:[V,[],''], assert:[V,[i],''], system:[i,[S],''], sleep:[i,[u],'g'], usleep:[i,[u],'g'],
+  qsort:[V,[P,u,u,P],'g'], bsearch:[P,[P,P,u,u,P],'g'],
+  toupper:[i,[i],''], tolower:[i,[i],''], isalpha:[i,[i],''], isdigit:[i,[i],''], isalnum:[i,[i],''], isspace:[i,[i],''], isupper:[i,[i],''], islower:[i,[i],''], ispunct:[i,[i],''], isxdigit:[i,[i],''],
+  sqrt:[d,[d],''], pow:[d,[d,d],''], fabs:[d,[d],''], floor:[d,[d],''], ceil:[d,[d],''], round:[d,[d],''], trunc:[d,[d],''], sin:[d,[d],''], cos:[d,[d],''], tan:[d,[d],''], asin:[d,[d],''], acos:[d,[d],''], atan:[d,[d],''], atan2:[d,[d,d],''],
+  log:[d,[d],''], log10:[d,[d],''], log2:[d,[d],''], exp:[d,[d],''], fmod:[d,[d,d],''], cbrt:[d,[d],''], hypot:[d,[d,d],'']
+};
+ 
+/* ---------- runtime ---------- */
+function makeRuntime(staticTop, io) {
+  const SIZE = 16 << 20, STACK = 4 << 20;
+  const buf = new ArrayBuffer(SIZE), dv = new DataView(buf), U8 = new Uint8Array(buf);
+  const segv = () => { throw new RunError('Segmentation fault (invalid memory access: NULL pointer or index out of range)'); };
+  const chk = (a, n) => { if (!(a >= 1024 && a + n <= SIZE)) segv(); return a; };
+  let sp = SIZE, depth = 0, ticks = 0;
+  const heapStart = (staticTop + 15) & ~15;
+  let brk = heapStart; const used = new Map(), freeList = [];
+  const R = {};
+  R.$li8 = a => dv.getInt8(chk(a,1)); R.$lu8 = a => dv.getUint8(chk(a,1));
+  R.$li16 = a => dv.getInt16(chk(a,2), true); R.$lu16 = a => dv.getUint16(chk(a,2), true);
+  R.$li32 = a => dv.getInt32(chk(a,4), true); R.$lu32 = a => dv.getUint32(chk(a,4), true);
+  R.$li64 = a => dv.getBigInt64(chk(a,8), true); R.$lu64 = a => dv.getBigUint64(chk(a,8), true);
+  R.$lf = a => dv.getFloat32(chk(a,4), true); R.$ld = a => dv.getFloat64(chk(a,8), true);
+  R.$s8 = (a,v) => (dv.setInt8(chk(a,1), v), v); R.$s16 = (a,v) => (dv.setInt16(chk(a,2), v, true), v);
+  R.$s32 = (a,v) => (dv.setInt32(chk(a,4), v, true), v); R.$s64 = (a,v) => (dv.setBigInt64(chk(a,8), v, true), v);
+  R.$sf = (a,v) => (dv.setFloat32(chk(a,4), v, true), v); R.$sd = (a,v) => (dv.setFloat64(chk(a,8), v, true), v);
+  R.$copy = (d, s, n) => { chk(d,n); chk(s,n); U8.copyWithin(d, s, s+n); return d; };
+  R.$salloc = n => { sp = (sp - Math.max(1,n)) & ~7; if (sp < SIZE - STACK) throw new RunError('Stack overflow (very large local array or infinite recursion)'); U8.fill(0, sp, sp + n); return sp; };
+  R.$dup = (s, n) => { const tmp = U8.slice(chk(s, n), s + n); const d = R.$salloc(n); U8.set(tmp, d); return d; };
+  R.$mark = () => sp;
+  R.$enter = () => { if (++depth > 6000) throw new RunError('Stack overflow (recursion too deep — check your base case)'); };
+  R.$leave = m => { sp = m; depth--; };
+  R.$tick = () => { if ((++ticks & 0xffff) === 0 && io.tick) io.tick(); };
+  R.$arrlen = n => { if (n < 0 || n > 4000000) throw new RunError('Invalid array size ' + n); return n; };
+  R.$trunc = x => Math.trunc(x); R.$f2big = x => Number.isFinite(x) ? BigInt(Math.trunc(x)) : 0n;
+  const zero = () => { throw new RunError('Floating point exception (division by zero)'); };
+  R.$idiv = (a,b) => b === 0 ? zero() : Math.trunc(a/b); R.$imod = (a,b) => b === 0 ? zero() : a % b;
+  R.$ldiv = (a,b) => b === 0n ? zero() : a / b; R.$lmod = (a,b) => b === 0n ? zero() : a % b;
+  let table = [];
+  R.$setTable = t => table = t;
+  R.$fn = i => table[i] || segv();
+ 
+  const enc = new TextEncoder(), dec = new TextDecoder();
+  R.$putStr = (a, s, noNul) => { const b = enc.encode(s); chk(a, b.length + (noNul?0:1)); U8.set(b, a); if (!noNul) U8[a + b.length] = 0; return a; };
+  const strlen = a => { chk(a,1); const e = U8.indexOf(0, a); if (e < 0) segv(); return e - a; };
+  const bytes = a => U8.subarray(a, a + strlen(a));
+  const str = a => dec.decode(bytes(a));
+  const putBytes = (d, b) => { chk(d, b.length+1); U8.set(b, d); U8[d+b.length] = 0; return d; };
+  const malloc = n => {
+    n = (Math.max(1,n) + 15) & ~15;
+    let a = 0;
+    const k = freeList.findIndex(f => f[1] >= n);
+    if (k >= 0) { a = freeList[k][0]; n = freeList[k][1]; freeList.splice(k,1); }
+    else { if (brk + n > SIZE - STACK) return 0; a = brk; brk += n; }
+    used.set(a, n); return a;
+  };
+  const free = a => { if (!a) return; const n = used.get(a); if (n === undefined) throw new RunError('free(): invalid pointer or double free'); used.delete(a); freeList.push([a,n]); };
+ 
+  function format(f, args) {
+    let k = 0;
+    return f.replace(/%([-+ #0]*)(\*|\d+)?(?:\.(\*|\d*))?(hh|h|ll|l|L|z)?([diuoxXfFeEgGcsp%n])/g, (m, fl, w, pr, len, c) => {
+      if (c === '%') return '%';
+      const arg = () => { if (k >= args.length) return 0; return args[k++]; };
+      if (w === '*') w = Number(arg()); if (pr === '*') pr = Number(arg());
+      let width = w === undefined ? 0 : Number(w), prec = pr === undefined ? null : Number(pr || 0);
+      if (width < 0) { fl += '-'; width = -width; }
+      width = Math.min(width, 1000); if (prec !== null) prec = Math.min(prec, 100);
+      let s = '', sign = '', pre = '';
+      const a = arg();
+      if (c === 'd' || c === 'i' || c === 'u' || c === 'x' || c === 'X' || c === 'o') {
+        let v = typeof a === 'bigint' ? a : BigInt(Math.trunc(a) || 0);
+        const bits = len === 'l' || len === 'll' || typeof a === 'bigint' ? 64 : 32;
+        if (c === 'd' || c === 'i') { v = BigInt.asIntN(bits, v); if (v < 0n) { sign = '-'; v = -v; } else if (fl.includes('+')) sign = '+'; else if (fl.includes(' ')) sign = ' '; }
+        else v = BigInt.asUintN(bits, v);
+        s = v.toString(c === 'o' ? 8 : c === 'x' || c === 'X' ? 16 : 10);
+        if (c === 'X') s = s.toUpperCase();
+        if (prec !== null) s = s.padStart(prec, '0');
+        if (fl.includes('#')) pre = c === 'x' ? '0x' : c === 'X' ? '0X' : c === 'o' ? '0' : '';
+      } else if ('fFeEgG'.includes(c)) {
+        let v = Number(a);
+        if (v < 0 || Object.is(v, -0)) { sign = '-'; v = -v; } else if (fl.includes('+')) sign = '+'; else if (fl.includes(' ')) sign = ' ';
+        const P = prec === null ? 6 : prec;
+        const expo = x => x.replace(/e([+-])(\d)$/, 'e$10$2');
+        if (!Number.isFinite(v)) s = Number.isNaN(v) ? 'nan' : 'inf';
+        else if (c === 'f' || c === 'F') s = v.toFixed(P);
+        else if (c === 'e' || c === 'E') s = expo(v.toExponential(P));
+        else {
+          const G = P || 1, X = v === 0 ? 0 : Number(v.toExponential(G-1).split('e')[1]);
+          s = X < -4 || X >= G ? expo(v.toExponential(G-1)) : v.toFixed(Math.max(0, G-1-X));
+          if (!fl.includes('#')) s = s.replace(/\.?0+(e|$)/, (m, t) => s.includes('.') ? t : m);
+        }
+        if (c === 'E' || c === 'G') s = s.toUpperCase();
+      } else if (c === 'c') s = String.fromCharCode(Number(a) & 255);
+      else if (c === 's') { s = a === 0 ? '(null)' : str(Number(a)); if (prec !== null) s = s.slice(0, prec); }
+      else if (c === 'p') s = a ? '0x' + Number(a).toString(16) : '(nil)';
+      else return '';
+      const n = sign.length + pre.length + s.length;
+      if (n < width) {
+        if (fl.includes('-')) s = s + ' '.repeat(width - n);
+        else if (fl.includes('0') && !'cs'.includes(c)) s = '0'.repeat(width - n) + s;
+        else return ' '.repeat(width - n) + sign + pre + s;
+      }
+      return sign + pre + s;
+    });
+  }
+ 
+  /* input */
+  let inbuf = '', inpos = 0, eof = false;
+  function* need() {
+    while (inpos >= inbuf.length) {
+      if (eof) return false;
+      const line = yield {type:'input'};
+      if (line === null || line === undefined) { eof = true; return false; }
+      inbuf += line + '\n';
+    }
+    return true;
+  }
+  const peekc = function* () { return (yield* need()) ? inbuf[inpos] : null; };
+  function* scan(src, f, args) {
+    let ai = 0, count = 0, consumed = 0, failedEOF = false;
+    const peek = src === null ? peekc : function* () { return src.pos < src.s.length ? src.s[src.pos] : null; };
+    const get = () => { consumed++; if (src === null) inpos++; else src.pos++; };
+    const ws = function* () { let c; while ((c = yield* peek()) !== null && /\s/.test(c)) get(); };
+    let j = 0;
+    while (j < f.length) {
+      if (/\s/.test(f[j])) {
+        while (j < f.length && /\s/.test(f[j])) j++;
+        /* like a terminal: trailing whitespace in the format does not block */
+        if (j < f.length) yield* ws();
+        continue;
+      }
+      if (f[j] !== '%' || f[j+1] === '%') {
+        if (f[j] === '%') j++;
+        if ((yield* peek()) !== f[j]) break;
+        get(); j++; continue;
+      }
+      const m = /^%(\*)?(\d+)?(hh|h|ll|l|L|z)?(\[\^?\]?[^\]]*\]|[diuoxXfFeEgGaAcsn])/.exec(f.slice(j));
+      if (!m) break;
+      j += m[0].length;
+      const [, skip, w, len, conv] = m, c = conv[0];
+      const width = w ? Number(w) : c === 'c' ? 1 : 1e9;
+      if (c === 'n') { if (!skip) R.$s32(args[ai++], consumed); continue; }
+      if (c !== 'c' && c !== '[') yield* ws();
+      if ((yield* peek()) === null) { failedEOF = true; break; }
+      let tok = '';
+      const take = function* (re) { const ch = yield* peek(); if (ch !== null && tok.length < width && re.test(ch)) { tok += ch; get(); return true; } return false; };
+      const many = function* (re) { let any = false; for (;;) { if (tok.length >= width) break; if (src === null && inpos >= inbuf.length) break; if (!(yield* take(re))) break; any = true; } return any; };
+      if (c === 'c') { while (tok.length < width) { const ch = yield* peek(); if (ch === null) break; tok += ch; get(); } }
+      else if (c === 's') yield* many(/\S/);
+      else if (c === '[') {
+        const neg = conv[1] === '^'; const set = conv.slice(neg ? 2 : 1, -1);
+        const re = new RegExp('[' + (neg ? '^' : '') + set.replace(/\\/g,'\\\\').replace(/\]/g,'\\]').replace(/\^/g,'\\^') + ']');
+        yield* many(re);
+      } else {
+        yield* take(/[+-]/);
+        if ('diuoxX'.includes(c)) {
+          let base = c === 'o' ? /[0-7]/ : c === 'x' || c === 'X' ? /[0-9a-fA-F]/ : /\d/;
+          yield* many(base);
+        } else {
+          yield* many(/\d/); if (yield* take(/\./)) yield* many(/\d/);
+          if (/\d/.test(tok) && (yield* take(/[eE]/))) { yield* take(/[+-]/); yield* many(/\d/); }
+        }
+      }
+      if (!tok.length || (!'cs['.includes(c) && !/[0-9a-fA-F]/.test(tok))) break;
+      if (skip) continue;
+      if (ai >= args.length) throw new RunError('scanf: not enough arguments for the format');
+      const a = Number(args[ai++]);
+      if (c === 'c') { const b = enc.encode(tok); chk(a, b.length); U8.set(b, a); }
+      else if (c === 's' || c === '[') putBytes(a, enc.encode(tok));
+      else if ('diuoxX'.includes(c)) {
+        const neg = tok[0] === '-', body = tok.replace(/^[+-]/, '');
+        let v = BigInt((c === 'o' ? '0o' : c === 'x' || c === 'X' ? '0x' : '') + body); if (neg) v = -v;
+        if (len === 'l' || len === 'll') R.$s64(a, BigInt.asIntN(64, v));
+        else if (len === 'h') R.$s16(a, Number(BigInt.asIntN(16, v)));
+        else if (len === 'hh') R.$s8(a, Number(BigInt.asIntN(8, v)));
+        else R.$s32(a, Number(BigInt.asIntN(32, v)));
+      } else if (len === 'l' || len === 'L') R.$sd(a, parseFloat(tok));
+      else R.$sf(a, parseFloat(tok));
+      count++;
+    }
+    return count === 0 && failedEOF ? -1 : count;
+  }
+  function* readLine(max) {
+    if (!(yield* need())) return null;
+    let s = '';
+    while (inpos < inbuf.length && s.length < max) { const c = inbuf[inpos++]; s += c; if (c === '\n') break; }
+    return s;
+  }
+ 
+  const out = s => io.out(s);
+  let seed = 1, tokp = 0;
+  const cmp = (a, b, n) => { for (let k = 0; k < n; k++) { const x = U8[chk(a+k,1)], y = U8[chk(b+k,1)]; if (x !== y) return x < y ? -1 : 1; if (!x) return 0; } return 0; };
+  const lower = c => c >= 65 && c <= 90 ? c + 32 : c;
+  const find = (a, c) => { const e = a + strlen(a); for (let k = a; k <= e; k++) if (U8[k] === (c & 255)) return k; return 0; };
+  const L = {
+    printf: (f, a) => { const s = format(str(f), a); out(s); return s.length; },
+    fprintf: (h, f, a) => L.printf(f, a),
+    sprintf: (d, f, a) => { const b = enc.encode(format(str(f), a)); putBytes(d, b); return b.length; },
+    snprintf: (d, n, f, a) => { const b = enc.encode(format(str(f), a)); if (n > 0) putBytes(d, b.subarray(0, n-1)); return b.length; },
+    puts: s => { out(str(s) + '\n'); return 0; },
+    putchar: c => { out(String.fromCharCode(c & 255)); return c; }, putc: c => L.putchar(c), fputc: c => L.putchar(c),
+    fputs: s => { out(str(s)); return 0; }, fflush: () => 0,
+    scanf: function* (f, a) { return yield* scan(null, str(f), a); },
+    fscanf: function* (h, f, a) { return yield* scan(null, str(f), a); },
+    sscanf: (s, f, a) => { const g = scan({s: str(s), pos:0}, str(f), a); return g.next().value; },
+    getchar: function* () { return (yield* need()) ? inbuf.charCodeAt(inpos++) : -1; },
+    getch: function* () { return yield* L.getchar(); }, getche: function* () { return yield* L.getchar(); },
+    getc: function* () { return yield* L.getchar(); }, fgetc: function* () { return yield* L.getchar(); },
+    gets: function* (d) { const s = yield* readLine(1e9); if (s === null) return 0; putBytes(d, enc.encode(s.replace(/\n$/, ''))); return d; },
+    fgets: function* (d, n) { if (n <= 1) return 0; const s = yield* readLine(n-1); if (s === null) return 0; putBytes(d, enc.encode(s)); return d; },
+    strlen: a => strlen(a),
+    strcpy: (d, s) => putBytes(d, bytes(s).slice()),
+    strncpy: (d, s, n) => { chk(d, n); const b = bytes(s).slice(0, n); U8.fill(0, d, d+n); U8.set(b, d); return d; },
+    strcat: (d, s) => { putBytes(d + strlen(d), bytes(s).slice()); return d; },
+    strncat: (d, s, n) => { putBytes(d + strlen(d), bytes(s).slice(0, n)); return d; },
+    strcmp: (a, b) => cmp(a, b, 1e9), strncmp: (a, b, n) => cmp(a, b, n),
+    strcmpi: (a, b) => { for (let k = 0;; k++) { const x = lower(U8[chk(a+k,1)]), y = lower(U8[chk(b+k,1)]); if (x !== y) return x < y ? -1 : 1; if (!x) return 0; } },
+    stricmp: (a, b) => L.strcmpi(a, b),
+    strchr: (a, c) => find(a, c), strrchr: (a, c) => { for (let k = a + strlen(a); k >= a; k--) if (U8[k] === (c & 255)) return k; return 0; },
+    strstr: (a, b) => { const n = strlen(b), m = strlen(a); for (let k = 0; k + n <= m; k++) if (cmp(a+k, b, n) === 0) return a+k; return 0; },
+    strtok: (s, d) => {
+      if (s) tokp = s; if (!tokp) return 0;
+      const set = bytes(d).slice(); let k = tokp;
+      while (U8[k] && set.includes(U8[k])) k++;
+      if (!U8[k]) { tokp = 0; return 0; }
+      const start = k; while (U8[k] && !set.includes(U8[k])) k++;
+      if (U8[k]) { U8[k] = 0; tokp = k+1; } else tokp = 0;
+      return start;
+    },
+    strrev: a => { bytes(a).reverse(); return a; },
+    strupr: a => { const b = bytes(a); b.forEach((c,k) => { if (c >= 97 && c <= 122) b[k] = c-32; }); return a; },
+    strlwr: a => { const b = bytes(a); b.forEach((c,k) => b[k] = lower(c)); return a; },
+    strdup: a => { const b = bytes(a).slice(), d = malloc(b.length+1); return d ? putBytes(d, b) : 0; },
+    memset: (d, c, n) => { if (n) { chk(d,n); U8.fill(c & 255, d, d+n); } return d; },
+    memcpy: (d, s, n) => n ? R.$copy(d, s, n) : d, memmove: (d, s, n) => n ? R.$copy(d, s, n) : d,
+    memcmp: (a, b, n) => { for (let k = 0; k < n; k++) { const x = U8[chk(a+k,1)], y = U8[chk(b+k,1)]; if (x !== y) return x < y ? -1 : 1; } return 0; },
+    malloc: n => { const a = malloc(n); if (a) U8.fill(0xAA & 0, a, a+n); return a; },
+    calloc: (n, s) => { const a = malloc(n*s); if (a) U8.fill(0, a, a+n*s); return a; },
+    realloc: (a, n) => { if (!a) return L.malloc(n); const old = used.get(a); if (old === undefined) throw new RunError('realloc(): invalid pointer'); if (n <= old) return a; const b = malloc(n); if (!b) return 0; U8.copyWithin(b, a, a+old); free(a); return b; },
+    free,
+    atoi: a => parseInt(str(a), 10) | 0, atol: a => { const m = /^\s*[+-]?\d+/.exec(str(a)); return m ? BigInt.asIntN(64, BigInt(m[0].trim())) : 0n; }, atoll: a => L.atol(a),
+    atof: a => parseFloat(str(a)) || 0, abs: x => Math.abs(x) | 0, labs: x => x < 0n ? -x : x, llabs: x => x < 0n ? -x : x,
+    rand: () => { seed = (Math.imul(seed, 1103515245) + 12345) | 0; return (seed >>> 1) & 0x7fffffff; },
+    srand: s => { seed = s | 0; },
+    time: p => { const t = BigInt(Math.floor(Date.now()/1000)); if (p) R.$s64(p, t); return t; },
+    clock: () => Math.floor(performance.now()) | 0,
+    exit: c => { throw new ExitSignal(c); }, abort: () => { throw new RunError('Aborted'); },
+    assert: c => { if (!c) throw new RunError('Assertion failed'); },
+    system: () => 0, sleep: function* () { return 0; }, usleep: function* () { return 0; },
+    qsort: function* (base, n, size, f) {
+      const fn = R.$fn(f); if (n < 2) return; chk(base, n*size);
+      const items = []; for (let k = 0; k < n; k++) items.push(U8.slice(base+k*size, base+(k+1)*size));
+      const m = sp; const A = R.$salloc(size), B = R.$salloc(size);
+      function* sort(a) {
+        if (a.length < 2) return a;
+        const x = yield* sort(a.slice(0, a.length >> 1)), y = yield* sort(a.slice(a.length >> 1));
+        const r = []; let p = 0, q = 0;
+        while (p < x.length && q < y.length) { U8.set(x[p], A); U8.set(y[q], B); r.push((yield* fn(A, B)) <= 0 ? x[p++] : y[q++]); }
+        return r.concat(x.slice(p), y.slice(q));
+      }
+      const res = yield* sort(items); sp = m;
+      res.forEach((it, k) => U8.set(it, base+k*size));
+    },
+    bsearch: function* (key, base, n, size, f) { const fn = R.$fn(f); let lo = 0, hi = n-1; while (lo <= hi) { const mid = (lo+hi) >> 1, r = yield* fn(key, base+mid*size); if (r === 0) return base+mid*size; if (r < 0) hi = mid-1; else lo = mid+1; } return 0; },
+    toupper: c => c >= 97 && c <= 122 ? c-32 : c, tolower: c => lower(c),
+    isalpha: c => +/[A-Za-z]/.test(String.fromCharCode(c)), isdigit: c => +(c >= 48 && c <= 57), isalnum: c => +/[A-Za-z0-9]/.test(String.fromCharCode(c)),
+    isspace: c => +(c === 32 || (c >= 9 && c <= 13)), isupper: c => +(c >= 65 && c <= 90), islower: c => +(c >= 97 && c <= 122),
+    ispunct: c => +(c > 32 && c < 127 && !/[A-Za-z0-9]/.test(String.fromCharCode(c))), isxdigit: c => +/[0-9A-Fa-f]/.test(String.fromCharCode(c))
+  };
+  for (const n of ['sqrt','pow','floor','ceil','trunc','sin','cos','tan','asin','acos','atan','atan2','log','log10','log2','exp','cbrt','hypot']) L[n] = Math[n];
+  L.fabs = Math.abs; L.fmod = (a,b) => a % b; L.round = x => Math.sign(x) * Math.round(Math.abs(x));
+  R.$L = L;
+  return R;
+}
+class RunError extends Error {}
+class ExitSignal { constructor(code) { this.code = code; } }
+ 
+function compile(src) {
+  let out;
+  try {
+    out = generate(parse(preprocess(src)));
+    const names = Object.keys(makeRuntimeNames());
+    out.factory = new Function(...names, '"use strict";' + out.code);
+    out.names = names;
+  } catch (e) {
+    if (e instanceof RangeError) throw CErr('program is nested too deeply to compile', 1);
+    if (e instanceof TypeError || e instanceof SyntaxError) throw CErr('the offline engine could not compile this construct (' + e.message + ')', e.cline || 1);
+    throw e;
+  }
+  return out;
+}
+let NAMES = null;
+function makeRuntimeNames() { return NAMES || (NAMES = makeRuntime(1024, {out(){}})); }
+ 
+/* returns a generator: yields {type:'input'} when it needs a line; returns exit code */
+function* run(compiled, io) {
+  const R = makeRuntime(compiled.staticTop, io);
+  try {
+    const main = compiled.factory(...compiled.names.map(n => R[n]));
+    return yield* main();
+  } catch (e) {
+    if (e instanceof ExitSignal) return e.code;
+    if (e instanceof RangeError) throw new RunError('Stack overflow (recursion too deep)');
+    throw e;
+  }
+}
+return {compile, run, RunError};
+})();
+if (typeof module !== 'undefined') module.exports = PocketC;
+</script>
+<script type="text/worker" id="w-c">
+let gen = null, buf = '', last = 0, total = 0;
+const flush = () => { if (buf) { postMessage({type:'out', s:buf}); buf = ''; } last = performance.now(); };
+const io = { out(s) { buf += s; total += s.length; if (total > 300000) throw new PocketC.RunError('Output limit exceeded (check for an endless loop)'); if (buf.length > 8192 || performance.now() - last > 60) flush(); }, tick: () => flush() };
+function step(v) {
+  try {
+    const r = gen.next(v);
+    flush();
+    postMessage(r.done ? {type:'done', code:r.value} : {type:'need'});
+  } catch (e) {
+    flush();
+    postMessage({type:'error', msg: e instanceof PocketC.RunError ? e.message : 'Runtime error: ' + e.message, line:0});
+  }
+}
+onmessage = ({data}) => {
+  if (data.type === 'input') return step(data.line);
+  try { gen = PocketC.run(PocketC.compile(data.code), io); }
+  catch (e) { return postMessage({type:'error', compile:true, msg: data.name + ':' + (e.cline || 1) + ': error: ' + e.message, line: e.cline || 1}); }
+  postMessage({type:'start'});
+  step();
+};
+</script>
+<script type="text/worker" id="w-js">
+class Need {}
+let blocked = false, pos = 0, inputs = [], eof = false, pending = 0, total = 0, failed = null;
+const rawTimeout = setTimeout.bind(self), rawClear = clearTimeout.bind(self);
+const out = s => { if (blocked) return; total += s.length; if (total > 300000) throw new Error('Output limit exceeded (check for an endless loop)'); postMessage({type:'out', s}); };
+const fmt = v => { if (typeof v === 'string') return v; if (typeof v === 'function') return '[Function ' + (v.name || 'anonymous') + ']'; if (v instanceof Error) return v.stack || String(v); if (v instanceof Map) return 'Map ' + fmt([...v]); if (v instanceof Set) return 'Set ' + fmt([...v]); try { const s = JSON.stringify(v, (k, x) => typeof x === 'bigint' ? x + 'n' : x); return s === undefined ? String(v) : s; } catch (e) { return String(v); } };
+const line = (...a) => out(a.map(fmt).join(' ') + '\n');
+const take = () => { if (blocked) throw new Need(); if (pos < inputs.length) return inputs[pos++]; if (eof) return null; blocked = true; throw new Need(); };
+const prompt_ = q => { if (q !== undefined) out(String(q)); return take(); };
+const fail = e => { if (!(e instanceof Need) && !failed) failed = e; };
+const timers = new Set();
+const later = (fn, ms, ...a) => { pending++; const id = rawTimeout(() => { timers.delete(id); pending--; try { fn(...a); } catch (e) { fail(e); } }, ms); timers.add(id); return id; };
+const unlater = id => { if (timers.delete(id)) { pending--; rawClear(id); } };
+const every = (fn, ms, ...a) => { const h = {}; const loop = () => { h.id = later(() => { fn(...a); if (!h.stop) loop(); }, ms); }; loop(); return h; };
+const unevery = h => { if (h) { h.stop = true; unlater(h.id); } };
+const readline = { createInterface: () => { const on = {}; let closed = false; const rl = {
+  question(q, cb) { out(String(q)); later(() => cb(take() ?? ''), 0); },
+  on(ev, cb) { on[ev] = cb; if (ev === 'line') later(() => { let l; while (!closed && (l = take()) !== null) on.line(l); rl.close(); }, 0); return rl; },
+  close() { if (!closed) { closed = true; if (on.close) later(on.close, 0); } } }; return rl; } };
+onmessage = async ({data}) => {
+  inputs = data.inputs; eof = data.eof;
+  let skip = data.skip;
+  const post = self.postMessage.bind(self);
+  self.postMessage = m => { if (m.type === 'out') { if (skip >= m.s.length) { skip -= m.s.length; return; } m.s = m.s.slice(skip); skip = 0; } post(m); };
+  const con = {log:line, info:line, warn:line, error:line, debug:line, table:line};
+  let seed = 42; if (inputs.length || !eof) Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const proc = {stdout:{write: s => out(String(s))}, stdin:{}, argv:[], env:{}};
+  try {
+    const AF = Object.getPrototypeOf(async function(){}).constructor;
+    const fn = new AF('console','prompt','input','readline','require','alert','setTimeout','clearTimeout','setInterval','clearInterval','process', data.code);
+    await fn(con, prompt_, prompt_, () => take(), m => { if (m === 'readline') return readline; throw new Error("Cannot find module '" + m + "' (only 'readline' is available)"); }, q => out(String(q) + '\n'), later, unlater, every, unevery, proc);
+  } catch (e) { fail(e); }
+  const wait = () => {
+    if (!blocked && !failed && pending > 0) return rawTimeout(wait, 20);
+    if (blocked) return post({type:'need'});
+    if (failed) { const m = /<anonymous>:(\d+):\d+/.exec(failed.stack || ''); const n = m ? Math.max(1, m[1] - 2) : 0; return post({type:'error', msg: (failed.name || 'Error') + ': ' + (failed.message || failed) + (n ? '  (line ' + n + ')' : ''), line:n}); }
+    post({type:'done', code:0});
+  };
+  rawTimeout(wait, 0);
+};
+</script>
+<script type="text/worker" id="w-py">
+const PY = 'https://cdn.jsdelivr.net/pyodide/v0.28.3/full/';
+const HARNESS = "import sys, builtins, traceback\n\nclass _Need(BaseException):\n    pass\n\ndef __cs_run(code, inputs_json, eof, emit, fname):\n    import json, random, os\n    inputs = json.loads(inputs_json)\n    state = {\"pos\": 0, \"blocked\": False, \"pending\": \"\"}\n\n    class Out:\n        encoding = \"utf-8\"\n        def write(self, s):\n            if not state[\"blocked\"]:\n                emit(str(s))\n            return len(s)\n        def flush(self): pass\n        def isatty(self): return True\n\n    class In:\n        encoding = \"utf-8\"\n        def readline(self, n=-1):\n            if state[\"pos\"] < len(inputs):\n                line = inputs[state[\"pos\"]] + \"\\n\"\n                state[\"pos\"] += 1\n                return line\n            if eof:\n                return \"\"\n            state[\"blocked\"] = True\n            raise _Need()\n        def read(self, n=-1):\n            parts = []\n            while True:\n                line = self.readline()\n                if not line:\n                    return \"\".join(parts)\n                parts.append(line)\n        def readlines(self, hint=-1):\n            return self.read().splitlines(True)\n        def __iter__(self):\n            return iter(self.readline, \"\")\n        def isatty(self): return True\n\n    def _input(prompt=\"\"):\n        if not state[\"blocked\"]:\n            emit(str(prompt))\n        line = sys.stdin.readline()\n        if not line:\n            raise EOFError(\"EOF when reading a line\")\n        return line.rstrip(\"\\n\")\n\n    old = sys.stdin, sys.stdout, sys.stderr, builtins.input\n    out = Out()\n    sys.stdin, sys.stdout, sys.stderr, builtins.input = In(), out, out, _input\n    random.seed(state.get(\"seed\", 12345) if inputs or not eof else None)\n    before = set(sys.modules)\n    result = {\"status\": \"done\", \"line\": 0, \"error\": \"\"}\n    try:\n        exec(compile(code, fname, \"exec\"), {\"__name__\": \"__main__\", \"__file__\": fname})\n    except _Need:\n        pass\n    except SystemExit as e:\n        if isinstance(e.code, str):\n            out.write(e.code + \"\\n\")\n    except BaseException as e:\n        line = 0\n        if isinstance(e, SyntaxError) and e.filename == fname:\n            line = e.lineno or 0\n            text = \"\".join(traceback.format_exception_only(type(e), e))\n        else:\n            tb = e.__traceback__.tb_next\n            frames = traceback.extract_tb(tb)\n            for f in frames:\n                if f.filename == fname:\n                    line = f.lineno\n            text = \"\".join([\"Traceback (most recent call last):\\n\"] + traceback.format_list(frames) + traceback.format_exception_only(type(e), e))\n        result = {\"status\": \"error\", \"line\": line, \"error\": text}\n    finally:\n        sys.stdin, sys.stdout, sys.stderr, builtins.input = old\n        for m in set(sys.modules) - before:\n            f = getattr(sys.modules.get(m), \"__file__\", \"\") or \"\"\n            if f.startswith(os.getcwd()):\n                del sys.modules[m]\n    if state[\"blocked\"]:\n        result = {\"status\": \"need\", \"line\": 0, \"error\": \"\"}\n    return json.dumps(result)\n";
+const realFetch = self.fetch.bind(self);
+let py = null, loading = null, job = null, total = 0, skip = 0;
+async function cached(url) {
+  let cache = null;
+  try { cache = await caches.open('codestudio-python-v1'); const hit = await cache.match(url); if (hit) return hit; } catch (e) {}
+  const res = await realFetch(url);
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  if (cache) { try { await cache.put(url, res.clone()); } catch (e) {} }
+  return res;
+}
+self.fetch = (u, o) => { const url = typeof u === 'string' ? u : u.url || String(u); return url.startsWith(PY) ? cached(url) : realFetch(u, o); };
+function load() {
+  return loading || (loading = (async () => {
+    postMessage({type:'status', s:'Loading Python (first time downloads about 10 MB)…'});
+    (0, eval)(await (await cached(PY + 'pyodide.js')).text());
+    try { (0, eval)(await (await cached(PY + 'pyodide.asm.js')).text()); } catch (e) { /* loadPyodide fetches it itself */ }
+    py = await self.loadPyodide({indexURL: PY});
+    py.runPython(HARNESS);
+    postMessage({type:'status', s:'Python ready'});
+  })().catch(e => { loading = null; throw e; }));
+}
+const emit = s => {
+  if (skip >= s.length) { skip -= s.length; return; }
+  s = s.slice(skip); skip = 0;
+  total += s.length; if (total > 300000) throw new Error('Output limit exceeded');
+  postMessage({type:'out', s});
+};
+function exec_() {
+  total = 0; skip = job.skip;
+  try {
+    const run = py.globals.get('__cs_run');
+    const r = JSON.parse(run(job.code, JSON.stringify(job.inputs), job.eof, emit, job.name));
+    run.destroy();
+    if (r.status === 'need') postMessage({type:'need'});
+    else if (r.status === 'error') postMessage({type:'error', msg:r.error, line:r.line});
+    else postMessage({type:'done', code:0});
+  } catch (e) { postMessage({type:'error', msg:String(e.message || e), line:0}); }
+}
+onmessage = async ({data}) => {
+  try { await load(); }
+  catch (e) { return postMessage({type:'error', msg:'Python could not be loaded. Connect to the internet once (Settings → Download Python) and try again.\n(' + e.message + ')', line:0}); }
+  if (data.type === 'preload') return postMessage({type:'done', code:0});
+  job = data;
+  for (const [p, c] of Object.entries(data.files || {})) {
+    const parts = p.split('/'); let d = '';
+    for (const x of parts.slice(0, -1)) { d += (d ? '/' : '') + x; try { py.FS.mkdir(d); } catch (e) {} }
+    try { py.FS.writeFile(p, c); } catch (e) {}
+  }
+  postMessage({type:'start'});
+  exec_();
+};
+</script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mem = {};
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('cs_' + k); return v === null ? (k in mem ? mem[k] : d) : JSON.parse(v); } catch (e) { return k in mem ? mem[k] : d; } },
+  set(k, v) { mem[k] = v; try { localStorage.setItem('cs_' + k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  del(k) { delete mem[k]; try { localStorage.removeItem('cs_' + k); } catch (e) {} }
+};
+const ICONS = {
+  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>', save:'<path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/>', cmd:'<path d="M4 17l6-5-6-5M12 19h8"/>',
+  files:'<path d="M14 3H8v14h11V8zM14 3v5h5M5 7v14h11"/>', search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+  history:'<path d="M4 12a8 8 0 1 0 3-6.2L4 8M4 4v4h4M12 8v4l3 2"/>', gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+  newfile:'<path d="M14 3H6v18h12V7zM14 3v4h4M12 11v6M9 14h6"/>', newfolder:'<path d="M3 6h6l2 2h10v11H3zM12 11v5M9.5 13.5h5"/>', folder:'<path d="M3 6h6l2 2h10v11H3z"/>',
+  desk:'<path d="M3 4h18v12H3zM8 20h8M12 16v4"/>', full:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>', unfull:'<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>',
+  upload:'<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>', savedoc:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>', trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'
+};
+const icon = n => '<svg viewBox="0 0 24 24">' + ICONS[n] + '</svg>';
+$('[data-act=saveout]').innerHTML = icon('savedoc'); $('[data-act=clear]').innerHTML = icon('trash');
+$$('[data-icon]').forEach(e => e.innerHTML = icon(e.dataset.icon));
+let toastT;
+const toast = m => { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2800); };
+ 
+/* ---------- dialogs ---------- */
+function dialog(title, inner, buttons) {
+  return new Promise(res => {
+    const m = document.createElement('div'); m.className = 'modal';
+    m.innerHTML = '<form class="sheet" role="dialog" aria-modal="true"><h3>' + esc(title) + '</h3>' + inner + buttons.map((b, i) => '<button class="btn ' + (b.cls || '') + '" ' + (i ? 'type="button"' : '') + ' data-i="' + i + '">' + esc(b.label) + '</button>').join('') + '</form>';
+    const done = v => { m.remove(); res(v); };
+    const data = () => Object.fromEntries([...m.querySelectorAll('[name]')].map(e => [e.name, e.value]));
+    m.firstChild.onsubmit = e => { e.preventDefault(); done({i:0, data:data()}); };
+    m.onclick = e => { const b = e.target.closest('[data-i]'); if (b && b.dataset.i !== '0') done({i:+b.dataset.i, data:data()}); else if (e.target === m) done(null); };
+    document.body.appendChild(m);
+    const f = m.querySelector('input,textarea'); if (f) { f.focus(); f.select && f.select(); }
+  });
+}
+const ask = async (title, value = '') => { const r = await dialog(title, '<input name="v" autocomplete="off" autocapitalize="off" value="' + esc(value) + '">', [{label:'OK'}, {label:'Cancel', cls:'ghost'}]); return r && r.i === 0 ? r.data.v.trim() : null; };
+const confirm_ = async (title, label = 'Delete') => { const r = await dialog(title, '', [{label, cls:'danger'}, {label:'Cancel', cls:'ghost'}]); return !!r && r.i === 0; };
+ 
+/* ---------- accounts (stored on this device only) ---------- */
+const users = () => store.get('users', {});
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+async function hash(text, salt, kind) {
+  const subtle = window.crypto && crypto.subtle;
+  kind = kind || (subtle ? 'pbkdf2' : 'basic');
+  if (kind === 'pbkdf2') {
+    if (!subtle) throw new Error('This account needs a secure page (https) to sign in.');
+    const e = new TextEncoder();
+    const key = await subtle.importKey('raw', e.encode(text), 'PBKDF2', false, ['deriveBits']);
+    return 'pbkdf2:' + hex(await subtle.deriveBits({name:'PBKDF2', salt:e.encode(salt), iterations:150000, hash:'SHA-256'}, key, 256));
+  }
+  let h1 = 0x811c9dc5, h2 = 0x01000193; const s = salt + text;
+  for (let r = 0; r < 3000; r++) for (let i = 0; i < s.length; i++) { h1 = Math.imul(h1 ^ s.charCodeAt(i), 16777619); h2 = Math.imul(h2 ^ h1, 2246822519); }
+  return 'basic:' + (h1 >>> 0).toString(16) + (h2 >>> 0).toString(16);
+}
+const newSalt = () => window.crypto && crypto.getRandomValues ? hex(crypto.getRandomValues(new Uint8Array(12))) : String(Math.random()).slice(2);
+let me = null;
+const saveMe = () => { if (me.id === 'guest') return store.set('guest', me); const u = users(); u[me.id] = me; return store.set('users', u); };
+ 
+/* ---------- get started ---------- */
+const SLIDES = [
+  ['Code anywhere', 'Write and run C, Python, JavaScript, HTML and CSS from your phone.', '#include <stdio.h>\nint main() {\n    printf("Namaste!\\n");\n}'],
+  ['Type input while it runs', 'Your program asks, you answer in the terminal, just like a real console.', 'Enter two numbers: 12 30\nSum = 42'],
+  ['Everything gets saved', 'Each run is stored as one file with your program, input and output.', 'outputs/\n  main_c_20261213.txt\n    PROGRAM · INPUT · OUTPUT']
+];
+let slide = 0;
+function showStart() {
+  show('start');
+  const s = SLIDES[slide];
+  $('#slide').innerHTML = '<h2>' + s[0] + '</h2><p>' + s[1] + '</p><div class="demo">' + esc(s[2]) + '</div>';
+  $('#dots').innerHTML = SLIDES.map((_, i) => '<i class="' + (i === slide ? 'on' : '') + '"></i>').join('');
+  $('#next').textContent = slide === SLIDES.length - 1 ? 'Get started' : 'Next';
+}
+const endStart = () => { store.set('seen', true); showAuth('login'); };
+$('#next').onclick = () => { if (slide < SLIDES.length - 1) { slide++; showStart(); } else endStart(); };
+$('#skip').onclick = endStart;
+function show(id) { for (const x of ['start','auth','ide']) $('#' + x).hidden = x !== id; }
+ 
+/* ---------- login / register / forgot ---------- */
+const QUESTIONS = ['What was the name of your first school?', 'What is your favourite food?', 'What town were you born in?', 'What was the name of your first pet?', 'What is the name of your best friend?', 'What is your favourite subject?'];
+const field = (label, name, type = 'text', auto = 'off') => '<label>' + label + '<input name="' + name + '" type="' + type + '" autocomplete="' + auto + '" autocapitalize="off"></label>';
+const pickQ = (label, name, sel) => '<label>' + label + '<select name="' + name + '">' + QUESTIONS.map((q, i) => '<option' + (i === sel ? ' selected' : '') + '>' + q + '</option>').join('') + '</select></label>';
+let authMode = 'login', resetId = null;
+function showAuth(mode, id) {
+  authMode = mode; resetId = id || null; show('auth');
+  const f = $('#authform');
+  const err = '<p class="err" id="aerr" role="alert"></p>';
+  if (mode === 'login') f.innerHTML = '<div class="logo">&lt;/&gt;</div><h1>Sign in</h1><p>Accounts are stored on this device and work offline.</p>' + field('Email', 'email', 'email', 'email') + field('Password', 'password', 'password', 'current-password') + err +
+    '<button class="btn">Sign in</button><button type="button" class="btn ghost" data-go="register">Create account</button><div class="row"><button type="button" class="link" data-go="forgot">Forgot password?</button><button type="button" class="link" data-go="guest">Continue as guest</button></div>';
+  if (mode === 'register') f.innerHTML = '<h1>Create account</h1>' + field('Name', 'name', 'text', 'name') + field('Email', 'email', 'email', 'email') + field('Password (6 or more characters)', 'password', 'password', 'new-password') +
+    '<p>Two security questions, used if you forget your password.</p>' + pickQ('First question', 'q', 0) + field('First answer', 'a') + pickQ('Second question', 'q2', 1) + field('Second answer', 'a2') + err +
+    '<button class="btn">Create account</button><button type="button" class="link" data-go="login">I already have an account</button>';
+  if (mode === 'forgot') f.innerHTML = '<h1>Forgot password</h1><p>Enter the email of your account on this device.</p>' + field('Email', 'email', 'email', 'email') + err + '<button class="btn">Continue</button><button type="button" class="link" data-go="login">Back to sign in</button>';
+  if (mode === 'reset') f.innerHTML = '<h1>Reset password</h1>' + field(esc(users()[id].q), 'a') + (users()[id].q2 ? field(esc(users()[id].q2), 'a2') : '') + field('New password', 'password', 'password', 'new-password') + err + '<button class="btn">Save new password</button><button type="button" class="link" data-go="login">Back to sign in</button>';
+}
+$('#authform').onclick = e => {
+  const g = e.target.closest('[data-go]'); if (!g) return;
+  if (g.dataset.go === 'guest') { me = store.get('guest', {id:'guest', name:'Guest', email:'', bio:'', runs:0}); enter(); } else showAuth(g.dataset.go);
+};
+$('#authform').onsubmit = async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target)), err = m => $('#aerr').textContent = m;
+  const email = (d.email || '').trim().toLowerCase(), u = users();
+  const found = Object.values(u).find(x => x.email === email);
+  try {
+    if (authMode === 'login') {
+      if (!found || found.pass !== await hash(d.password, found.salt, found.pass.split(':')[0])) return err('Email or password is wrong.');
+      me = found; enter();
+    } else if (authMode === 'register') {
+      if (!d.name.trim()) return err('Enter your name.');
+      if (!/^\S+@\S+\.\S+$/.test(email)) return err('Enter a valid email address.');
+      if (found) return err('An account with this email already exists.');
+      if (d.password.length < 6) return err('Password needs at least 6 characters.');
+      if (d.q === d.q2) return err('Choose two different questions.');
+      if (!d.a.trim() || !d.a2.trim()) return err('Answer both security questions.');
+      const salt = newSalt(), pass = await hash(d.password, salt);
+      me = {id:'u' + salt, name:d.name.trim(), email, salt, pass, q:d.q, a: await hash(d.a.trim().toLowerCase(), salt, pass.split(':')[0]), q2:d.q2, a2: await hash(d.a2.trim().toLowerCase(), salt, pass.split(':')[0]), bio:'', runs:0};
+      if (!saveMe()) toast('Storage is blocked: this account will be lost when you close the page.');
+      enter();
+    } else if (authMode === 'forgot') {
+      if (!found) return err('No account with this email on this device.');
+      showAuth('reset', found.id);
+    } else {
+      const x = u[resetId], kind = x.pass.split(':')[0];
+      const first = await hash(d.a.trim().toLowerCase(), x.salt, kind) === x.a;
+      const second = !x.q2 || await hash((d.a2 || '').trim().toLowerCase(), x.salt, kind) === x.a2;
+      if (!first || !second) return err(x.q2 ? 'The answers do not match.' : 'That answer does not match.');
+      if (d.password.length < 6) return err('Password needs at least 6 characters.');
+      x.pass = await hash(d.password, x.salt, kind); store.set('users', u);
+      showAuth('login'); toast('Password changed. Sign in with the new one.');
+    }
+  } catch (ex) { err(ex.message); }
+};
+ 
+/* ---------- workspace ---------- */
+const LANGS = {c:'C', py:'Python', js:'JavaScript', html:'HTML', css:'CSS', txt:'Text', md:'Markdown', json:'JSON', h:'C header'};
+const extOf = p => { const m = /\.([^./]+)$/.exec(p || ''); return m ? m[1].toLowerCase() : ''; };
+const baseName = p => p.split('/').pop();
+const dirName = p => p.split('/').slice(0, -1).join('/');
+const TEMPLATES = {
+  c:'#include <stdio.h>\n\nint main() {\n    int a, b;\n    printf("Enter two numbers: ");\n    scanf("%d %d", &a, &b);\n    printf("Sum = %d\\n", a + b);\n    return 0;\n}\n',
+  py:'name = input("Enter your name: ")\nn = int(input("Enter a number: "))\nprint("Hello", name)\nfor i in range(1, 11):\n    print(n, "x", i, "=", n * i)\n',
+  js:'const name = prompt("Enter your name: ");\nconst n = Number(prompt("Enter a number: "));\nconsole.log("Hello " + name);\nconsole.log("Square =", n * n);\n',
+  html:'<!DOCTYPE html>\n<html>\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n  <h1>My page</h1>\n  <input id="name" placeholder="Your name">\n  <button id="btn">Greet</button>\n  <p id="out"></p>\n  <script src="script.js"><\/script>\n</body>\n</html>\n',
+  css:'body {\n  font-family: sans-serif;\n  padding: 16px;\n}\n\nh1 {\n  color: #0969c3;\n}\n'
+};
+const PAGE_JS = 'document.getElementById("btn").onclick = () => {\n  const name = document.getElementById("name").value;\n  document.getElementById("out").textContent = "Hello " + name;\n  console.log("Greeted " + name);\n};\n';
+let ws, dirHandle = null, settings;
+const wsKey = () => 'ws_' + me.id;
+const freshWs = () => ({files:{'main.c':TEMPLATES.c, 'main.py':TEMPLATES.py, 'main.js':TEMPLATES.js, 'web/index.html':TEMPLATES.html, 'web/style.css':TEMPLATES.css, 'web/script.js':PAGE_JS}, folders:['outputs','web'], open:['main.c'], active:'main.c', closed:[]});
+let persistT, warned = false;
+function persist() {
+  clearTimeout(persistT);
+  persistT = setTimeout(flushWs, 300);
+}
+function flushWs() {
+  clearTimeout(persistT);
+  if (ws && !dirHandle && !store.set(wsKey(), ws) && !warned) { warned = true; toast('Device storage is full or blocked. Export your files to keep them.'); }
+}
+addEventListener('pagehide', () => { if (me) { saveActive(true); flushWs(); } });
+ 
+/* ---------- real folder access ---------- */
+const canPick = !!window.showDirectoryPicker;
+const idb = () => new Promise((res, rej) => { const r = indexedDB.open('codestudio', 1); r.onupgradeneeded = () => r.result.createObjectStore('h'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+async function handleStore(v) {
+  try { const db = await idb(); return await new Promise(res => { const s = db.transaction('h', v ? 'readwrite' : 'readonly').objectStore('h'); const r = v ? s.put(v, me.id) : s.get(me.id); r.onsuccess = () => res(r.result); r.onerror = () => res(null); }); } catch (e) { return null; }
+}
+const TEXT = /\.(c|h|cpp|py|js|mjs|ts|html?|css|json|txt|md|csv|xml|svg|yml|yaml|ini|sh|java)$/i;
+async function walk(h, prefix, files, folders, depth) {
+  for await (const [name, child] of h.entries()) {
+    if (name.startsWith('.') || name === 'node_modules' || Object.keys(files).length >= 500) continue;
+    const path = prefix + name;
+    if (child.kind === 'directory') { folders.push(path); if (depth < 6) await walk(child, path + '/', files, folders, depth + 1); }
+    else if (TEXT.test(name)) { const f = await child.getFile(); if (f.size < 500000) files[path] = await f.text(); }
+  }
+}
+async function dirOf(path, create = true) { let h = dirHandle; for (const part of path.split('/').filter(Boolean)) h = await h.getDirectoryHandle(part, {create}); return h; }
+let diskQueue = Promise.resolve();
+const disk = fn => { if (!dirHandle) return Promise.resolve(); diskQueue = diskQueue.then(fn).catch(e => toast('Could not write to the folder: ' + e.message)); return diskQueue; };
+const diskWrite = (p, c) => disk(async () => { const fh = await (await dirOf(dirName(p))).getFileHandle(baseName(p), {create:true}); const w = await fh.createWritable(); await w.write(c); await w.close(); });
+const diskRemove = p => disk(async () => { await (await dirOf(dirName(p), false)).removeEntry(baseName(p), {recursive:true}); });
+async function openFolder(handle) {
+  if (!canPick) { toast('This browser cannot edit folders directly. Importing a copy instead.'); return $('#pickdir').click(); }
+  try {
+    const h = handle || await window.showDirectoryPicker({mode:'readwrite'});
+    if (await h.requestPermission({mode:'readwrite'}) !== 'granted') return toast('Permission to edit the folder was not given.');
+    saveActive(true); flushWs(); toast('Reading folder…');
+    const files = Object.create(null), folders = [];
+    await walk(h, '', files, folders, 0);
+    dirHandle = h; ws = {files, folders, open:[], active:null, closed:[]};
+    handleStore(h);
+    openSide('files'); loadEditor(); renderTabs();
+    toast('Folder opened. Saves go straight to "' + h.name + '".');
+  } catch (e) { if (e.name !== 'AbortError') toast('Could not open the folder: ' + e.message + '. Use Import folder instead.'); }
+}
+function closeFolder() { saveActive(true); dirHandle = null; ws = store.get(wsKey(), freshWs()); renderSide(); loadEditor(); renderTabs(); }
+ 
+/* ---------- files ---------- */
+const has = p => Object.prototype.hasOwnProperty.call(ws.files, p);
+function writeFile(p, content) {
+  ws.files[p] = content;
+  let d = dirName(p); while (d) { if (!ws.folders.includes(d)) ws.folders.push(d); d = dirName(d); }
+  diskWrite(p, content); persist();
+}
+let saveT, dirty = new Set();
+function saveActive(now) {
+  clearTimeout(saveT);
+  const go = () => { for (const p of dirty) if (ws && has(p)) diskWrite(p, ws.files[p]); dirty.clear(); persist(); renderTabs(); };
+  if (now) go(); else saveT = setTimeout(go, 900);
+}
+function openFile(p) {
+  if (!has(p)) return;
+  if (!ws.open.includes(p)) ws.open.push(p);
+  ws.active = p; persist(); renderTabs(); loadEditor(); renderSide();
+  if (innerWidth <= 720) closeSide();
+}
+function closeTab(p) {
+  const i = ws.open.indexOf(p); ws.open.splice(i, 1);
+  if (ws.active === p) ws.active = ws.open[Math.max(0, i - 1)] || null;
+  persist(); renderTabs(); loadEditor(); renderSide();
+}
+const validName = n => n && !/(^\/|\/$|\/\/|(^|\/)\.\.?(\/|$)|[\\:*?"<>|])/.test(n);
+async function newFile(dir = '') {
+  const n = await ask('New file name (for example hello.c)', dir ? dir + '/' : '');
+  if (n === null) return;
+  if (!validName(n) || n === '__proto__') return toast('That file name is not allowed.');
+  if (has(n)) return openFile(n);
+  writeFile(n, TEMPLATES[extOf(n)] || ''); openFile(n);
+}
+async function newFolder() {
+  const n = await ask('New folder name');
+  if (n === null) return;
+  if (!validName(n)) return toast('That folder name is not allowed.');
+  if (!ws.folders.includes(n)) ws.folders.push(n);
+  disk(() => dirOf(n)); persist(); renderSide();
+}
+async function fileMenu(path, isDir) {
+  const opts = isDir ? [{label:'New file here'}, {label:'Delete folder', cls:'danger'}] : [{label:'Rename'}, {label:'Download', cls:'ghost'}, {label:'Share', cls:'ghost'}, {label:'Delete', cls:'danger'}];
+  const r = await dialog(path, '', opts.concat({label:'Cancel', cls:'ghost'}));
+  if (!r) return;
+  const what = opts[r.i] && opts[r.i].label;
+  if (what === 'New file here') return newFile(path);
+  if (what === 'Download') return download(baseName(path), ws.files[path]);
+  if (what === 'Share') return share(baseName(path), ws.files[path]);
+  if (what === 'Rename') {
+    const n = await ask('Rename to', path);
+    if (n === null || n === path) return;
+    if (!validName(n) || has(n)) return toast('That name is not allowed or already exists.');
+    writeFile(n, ws.files[path]); delete ws.files[path]; diskRemove(path);
+    ws.open = ws.open.map(x => x === path ? n : x); if (ws.active === path) ws.active = n;
+  }
+  if (what === 'Delete' && await confirm_('Delete ' + path + '?')) { delete ws.files[path]; diskRemove(path); ws.open = ws.open.filter(x => x !== path); }
+  if (what === 'Delete folder' && await confirm_('Delete ' + path + ' and everything in it?')) {
+    const inside = x => x === path || x.startsWith(path + '/');
+    Object.keys(ws.files).filter(inside).forEach(x => delete ws.files[x]); ws.folders = ws.folders.filter(x => !inside(x)); ws.open = ws.open.filter(x => !inside(x)); diskRemove(path);
+  }
+  if (ws.active && !has(ws.active)) ws.active = ws.open[0] || null;
+  persist(); renderSide(); renderTabs(); loadEditor();
+}
+function download(name, content, type = 'text/plain') {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(content instanceof Blob ? content : new Blob([content], {type})); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+async function share(name, content) {
+  try { const f = new File([content], name.endsWith('.txt') ? name : name + '.txt', {type:'text/plain'}); if (navigator.canShare && navigator.canShare({files:[f]})) return await navigator.share({files:[f], title:name}); } catch (e) { if (e.name === 'AbortError') return; }
+  download(name, content); toast('Sharing is not available here, so the file was downloaded.');
+}
+function zip(files) {
+  const table = Array.from({length:256}, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+  const crc = b => { let c = 0xffffffff; for (const x of b) c = table[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  const rec = fields => { const out = []; for (const [v, n] of fields) for (let i = 0; i < n; i++) out.push((v >>> (8 * i)) & 255); return new Uint8Array(out); };
+  for (const [name, text] of Object.entries(files)) {
+    const n = enc.encode(name), d = enc.encode(text), c = crc(d);
+    const common = [[20,2],[0x800,2],[0,2],[0,2],[0x21,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+    parts.push(rec([[0x04034b50,4], ...common]), n, d);
+    central.push(rec([[0x02014b50,4],[20,2], ...common, [0,2],[0,2],[0,2],[0,4],[off,4]]), n);
+    off += 30 + n.length + d.length;
+  }
+  const size = central.reduce((s, x) => s + x.length, 0), count = central.length / 2;
+  return new Blob([...parts, ...central, rec([[0x06054b50,4],[0,2],[0,2],[count,2],[count,2],[size,4],[off,4],[0,2]])], {type:'application/zip'});
+}
+async function importFiles(list, isDir) {
+  let n = 0;
+  for (const f of list) {
+    const rel = isDir && f.webkitRelativePath ? f.webkitRelativePath.split('/').slice(1).join('/') : f.name;
+    if (!rel || rel === '__proto__' || !TEXT.test(rel) || f.size > 500000 || /(^|\/)(\.|node_modules\/)/.test(rel)) continue;
+    writeFile(rel, await f.text()); n++;
+    if (!isDir) { if (!ws.open.includes(rel)) ws.open.push(rel); ws.active = rel; }
+  }
+  toast(n ? 'Imported ' + n + ' file' + (n > 1 ? 's' : '') : 'No text or code files found.');
+  renderTabs(); loadEditor(); renderSide();
+}
+$('#pickfiles').onchange = e => { importFiles([...e.target.files]); e.target.value = ''; };
+$('#pickdir').onchange = e => { importFiles([...e.target.files], true); e.target.value = ''; };
+ 
+/* ---------- editor ---------- */
+const code = $('#code'), hl = $('#hl'), gutter = $('#gutter');
+/* ---------- VS Code style colours ---------- */
+const words = s => new Set(s.split(' '));
+const LEX = {
+  c: {ctl:words('if else for while do switch case default break continue return goto'),
+      kw:words('const static extern volatile register typedef struct union enum sizeof signed unsigned NULL true false EOF'),
+      type:words('void char short int long float double bool size_t FILE time_t clock_t')},
+  py: {ctl:words('if elif else for while break continue return try except finally raise with yield pass import from as await async assert match'),
+      kw:words('def class lambda global nonlocal and or not in is del True False None self'),
+      type:words('int float str bool list dict set tuple bytes object range Exception ValueError TypeError ZeroDivisionError IndexError KeyError EOFError')},
+  js: {ctl:words('if else for while do switch case default break continue return try catch finally throw await yield import export from'),
+      kw:words('const let var function class extends new this super typeof instanceof delete void in of async static true false null undefined'),
+      type:words('Math JSON Number String Boolean Array Object Map Set Date RegExp Promise Error BigInt console document window localStorage')}
+};
+const span = (c, t) => '<span class="' + c + '">' + esc(t) + '</span>';
+function paintTokens(src, re, pick) {
+  let out = '', last = 0, m; re.lastIndex = 0;
+  while ((m = re.exec(src))) {
+    if (!m[0]) { re.lastIndex++; continue; }
+    out += esc(src.slice(last, m.index)) + pick(m); last = re.lastIndex;
+  }
+  return out + esc(src.slice(last));
+}
+const CODE_RE = {
+  c: /(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|("(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?)|(^[ \t]*#[ \t]*\w*)([ \t]*<[^>\n]*>)?|(\b\d[\w.]*)|([A-Za-z_]\w*)/gm,
+  py: /(#[^\n]*)|([rbfRBF]{0,2}(?:"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?))|($^)($^)?|(\b\d[\w.]*)|([A-Za-z_]\w*)/gm,
+  js: /(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|("(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?|`(?:\\.|[^`\\])*`?)|($^)($^)?|(\b\d[\w.]*)|([A-Za-z_$][\w$]*)/gm
+};
+function codeHL(src, lang) {
+  const x = LEX[lang];
+  return paintTokens(src, CODE_RE[lang], m => {
+    if (m[1]) return span('c_', m[1]);
+    if (m[2]) return span('s', m[2]);
+    if (m[3]) return span('p', m[3]) + (m[4] ? span('s', m[4]) : '');
+    if (m[5]) return span('m', m[5]);
+    const w = m[6], call = /^\s*\(/.test(src.slice(m.index + w.length, m.index + w.length + 8));
+    return span(x.ctl.has(w) ? 'p' : x.type.has(w) ? 'ty' : x.kw.has(w) ? 'k' : call || libNames(lang).has(w) ? 'f' : 'v', w);
+  });
+}
+function cssHL(src) {
+  let depth = 0;
+  return paintTokens(src, /(\/\*[\s\S]*?(?:\*\/|$))|("[^"\n]*"?|'[^'\n]*'?)|([{}])|(#[0-9a-fA-F]{3,8}\b|-?\b\d*\.?\d+(?:px|em|rem|%|s|ms|vh|vw|deg|fr)?)|(@?-?[A-Za-z_][\w-]*)|([.#:][\w-]+)/g, m => {
+    if (m[1]) return span('c_', m[1]);
+    if (m[2]) return span('s', m[2]);
+    if (m[3]) { depth += m[3] === '{' ? 1 : -1; return esc(m[3]); }
+    const rest = src.slice(m.index + m[0].length);
+    const selector = depth <= 0 || /^[^;{}]*\{/.test(rest);
+    if (m[4]) return span(selector && m[4][0] === '#' ? 'sel' : 'm', m[4]);
+    if (m[6]) return span(selector ? 'sel' : 'cv', m[6]);
+    if (m[5][0] === '@') return span('p', m[5]);
+    if (selector) return span('sel', m[5]);
+    if (/^\s*:/.test(rest)) return span('v', m[5]);
+    return span(/^\s*\(/.test(rest) ? 'f' : 'cv', m[5]);
+  });
+}
+function tagHL(tag) {
+  const m = /^(<\/?)([\w:-]+)([\s\S]*?)(\/?>?)$/.exec(tag);
+  return span('tp', m[1]) + span('tg', m[2]) +
+    paintTokens(m[3], /("[^"]*"?|'[^']*'?)|(=)|([^\s"'=\/]+)/g, a => a[1] ? span('s', a[1]) : a[2] ? esc('=') : span('v', a[3])) + span('tp', m[4]);
+}
+function htmlHL(src) {
+  const re = /(<!--[\s\S]*?(?:-->|$))|(<![^>]*>?)|(<\/?[A-Za-z][\w:-]*(?:"[^"]*"?|'[^']*'?|[^"'<>])*>?)/g;
+  let out = '', last = 0, m;
+  while ((m = re.exec(src))) {
+    out += esc(src.slice(last, m.index));
+    if (m[1]) out += span('c_', m[1]);
+    else if (m[2]) out += span('tp', '<!') + span('tg', m[2].slice(2).replace(/>$/, '')) + (m[2].endsWith('>') ? span('tp', '>') : '');
+    else {
+      out += tagHL(m[3]);
+      const raw = /^<(script|style)\b/i.exec(m[3]);
+      if (raw && m[3].endsWith('>')) {
+        const end = new RegExp('</' + raw[1], 'ig'); end.lastIndex = re.lastIndex;
+        const hit = end.exec(src), stop = hit ? hit.index : src.length, body = src.slice(re.lastIndex, stop);
+        out += raw[1].toLowerCase() === 'style' ? cssHL(body) : codeHL(body, 'js');
+        re.lastIndex = stop;
+      }
+    }
+    last = re.lastIndex;
+  }
+  return out + esc(src.slice(last));
+}
+const langOf = ext => ({c:'c', h:'c', py:'py', js:'js', html:'html', htm:'html', css:'css'})[ext] || null;
+function highlight(src, ext) {
+  const l = langOf(ext);
+  if (!l || src.length > 60000) return esc(src);
+  return l === 'html' ? htmlHL(src) : l === 'css' ? cssHL(src) : codeHL(src, l);
+}
+ 
+/* ---------- library suggestions ---------- */
+const sigs = s => s.trim().split('\n').map(line => { const [n, hint] = line.split('|'); return {n, hint: hint || '', fn:true}; });
+const C_LIB = sigs(`printf|(format, ...)  stdio.h
+scanf|(format, &var)  stdio.h
+puts|(text)  stdio.h
+gets|(buffer)  stdio.h
+fgets|(buffer, size, stdin)  stdio.h
+getchar|()  stdio.h
+putchar|(ch)  stdio.h
+sprintf|(buffer, format, ...)  stdio.h
+snprintf|(buffer, size, format, ...)  stdio.h
+sscanf|(text, format, &var)  stdio.h
+fprintf|(stdout, format, ...)  stdio.h
+fscanf|(stdin, format, &var)  stdio.h
+fputs|(text, stdout)  stdio.h
+putc|(ch, stdout)  stdio.h
+fputc|(ch, stdout)  stdio.h
+getc|(stdin)  stdio.h
+fgetc|(stdin)  stdio.h
+fflush|(stdout)  stdio.h
+getch|()  conio.h
+getche|()  conio.h
+strlen|(s)  string.h
+strcpy|(dest, src)  string.h
+strncpy|(dest, src, n)  string.h
+strcat|(dest, src)  string.h
+strncat|(dest, src, n)  string.h
+strcmp|(a, b)  string.h
+strncmp|(a, b, n)  string.h
+strcmpi|(a, b)  string.h
+stricmp|(a, b)  string.h
+strchr|(s, ch)  string.h
+strrchr|(s, ch)  string.h
+strstr|(s, part)  string.h
+strtok|(s, delimiters)  string.h
+strrev|(s)  string.h
+strupr|(s)  string.h
+strlwr|(s)  string.h
+strdup|(s)  string.h
+memset|(ptr, value, n)  string.h
+memcpy|(dest, src, n)  string.h
+memmove|(dest, src, n)  string.h
+memcmp|(a, b, n)  string.h
+malloc|(bytes)  stdlib.h
+calloc|(count, size)  stdlib.h
+realloc|(ptr, bytes)  stdlib.h
+free|(ptr)  stdlib.h
+atoi|(s)  stdlib.h
+atol|(s)  stdlib.h
+atoll|(s)  stdlib.h
+atof|(s)  stdlib.h
+abs|(n)  stdlib.h
+labs|(n)  stdlib.h
+llabs|(n)  stdlib.h
+rand|()  stdlib.h
+srand|(seed)  stdlib.h
+exit|(code)  stdlib.h
+abort|()  stdlib.h
+system|(command)  stdlib.h
+qsort|(array, count, size, compare)  stdlib.h
+bsearch|(key, array, count, size, compare)  stdlib.h
+sqrt|(x)  math.h
+pow|(x, y)  math.h
+fabs|(x)  math.h
+floor|(x)  math.h
+ceil|(x)  math.h
+round|(x)  math.h
+trunc|(x)  math.h
+sin|(x)  math.h
+cos|(x)  math.h
+tan|(x)  math.h
+asin|(x)  math.h
+acos|(x)  math.h
+atan|(x)  math.h
+atan2|(y, x)  math.h
+log|(x)  math.h
+log10|(x)  math.h
+log2|(x)  math.h
+exp|(x)  math.h
+fmod|(x, y)  math.h
+cbrt|(x)  math.h
+hypot|(x, y)  math.h
+toupper|(ch)  ctype.h
+tolower|(ch)  ctype.h
+isalpha|(ch)  ctype.h
+isdigit|(ch)  ctype.h
+isalnum|(ch)  ctype.h
+isspace|(ch)  ctype.h
+isupper|(ch)  ctype.h
+islower|(ch)  ctype.h
+ispunct|(ch)  ctype.h
+isxdigit|(ch)  ctype.h
+time|(NULL)  time.h
+clock|()  time.h
+assert|(condition)  assert.h
+sleep|(seconds)  unistd.h
+usleep|(microseconds)  unistd.h`);
+const fnList = (names, hint) => names.split(' ').map(n => ({n, hint, fn:true}));
+const PY_LIB = fnList('abs all any ascii bin bool bytearray bytes callable chr dict dir divmod enumerate eval filter float format frozenset getattr hasattr hash hex id input int isinstance issubclass iter len list map max min next object oct open ord pow print range repr reversed round set setattr slice sorted str sum super tuple type zip', 'built-in');
+const PY_MOD = {
+  math: fnList('sqrt pow floor ceil trunc fabs factorial gcd lcm log log10 log2 exp sin cos tan asin acos atan atan2 degrees radians hypot isqrt comb perm prod isclose', 'math').concat([{n:'pi', hint:'math'}, {n:'e', hint:'math'}, {n:'inf', hint:'math'}]),
+  random: fnList('random randint randrange choice choices shuffle sample uniform seed', 'random'),
+  time: fnList('time sleep ctime localtime strftime perf_counter', 'time')
+};
+const PY_METHODS = fnList('append extend insert remove pop clear index count sort reverse copy upper lower title capitalize strip lstrip rstrip split splitlines join replace find startswith endswith isdigit isalpha isalnum isupper islower format zfill center keys values items get update setdefault add discard union intersection difference', 'method');
+const JS_LIB = fnList('prompt alert input readline parseInt parseFloat isNaN isFinite Number String Boolean Array Object setTimeout clearTimeout setInterval clearInterval encodeURIComponent decodeURIComponent require', 'global');
+const JS_MOD = {
+  console: fnList('log info warn error debug table', 'console'),
+  Math: fnList('abs sqrt cbrt pow floor ceil round trunc sign max min random log log10 log2 exp sin cos tan atan2 hypot', 'Math').concat([{n:'PI', hint:'Math'}, {n:'E', hint:'Math'}]),
+  JSON: fnList('stringify parse', 'JSON'),
+  Object: fnList('keys values entries assign freeze fromEntries', 'Object'),
+  Array: fnList('from isArray of', 'Array'),
+  document: fnList('getElementById querySelector querySelectorAll getElementsByClassName getElementsByTagName createElement createTextNode addEventListener', 'document').concat([{n:'body', hint:'document'}, {n:'title', hint:'document'}])
+};
+const JS_METHODS = fnList('push pop shift unshift slice splice concat join reverse sort map filter reduce forEach find findIndex includes indexOf some every split replace replaceAll trim toUpperCase toLowerCase charAt charCodeAt substring startsWith endsWith padStart repeat toFixed toString addEventListener appendChild remove setAttribute getAttribute', 'method').concat(['length','textContent','innerHTML','value','style','classList'].map(n => ({n, hint:'property'})));
+const HTML_TAGS = 'a abbr address area article aside audio b base blockquote body br button canvas caption cite code col colgroup data datalist dd del details dialog div dl dt em embed fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 head header hr html i iframe img input ins kbd label legend li link main mark menu meta meter nav noscript object ol optgroup option output p picture pre progress q s samp script section select slot small source span strong style sub summary sup svg table tbody td template textarea tfoot th thead time title tr track u ul var video wbr'.split(' ');
+const VOID = words('area base br col embed hr img input link meta source track wbr');
+const HTML_ATTRS = 'id class style src href alt title type name value placeholder width height onclick onchange oninput for action method rel content charset required disabled checked readonly maxlength min max step target rows cols colspan rowspan autofocus'.split(' ');
+const CSS_PROPS = 'align-items align-self animation background background-color background-image border border-bottom border-color border-radius bottom box-shadow box-sizing color cursor display flex flex-direction flex-wrap float font-family font-size font-style font-weight gap grid-template-columns height justify-content left letter-spacing line-height list-style margin margin-bottom margin-left margin-right margin-top max-height max-width min-height min-width opacity outline overflow padding padding-bottom padding-left padding-right padding-top position right text-align text-decoration text-transform top transform transition visibility white-space width z-index'.split(' ');
+const libCache = {};
+function libNames(lang) { return libCache[lang] || (libCache[lang] = new Set((lang === 'c' ? C_LIB : lang === 'py' ? PY_LIB : lang === 'js' ? JS_LIB : []).map(x => x.n))); }
+ 
+/* what can be suggested at the cursor: {items, prefix, kind} */
+function context(all) {
+  let lang = langOf(extOf(ws.active)); if (!lang) return null;
+  const pos = code.selectionStart, before = code.value.slice(0, pos);
+  if (lang === 'html') {
+    const inside = t => before.lastIndexOf('<' + t) > before.lastIndexOf('</' + t);
+    if (inside('script') && before.indexOf('>', before.lastIndexOf('<script')) >= 0) lang = 'js';
+    else if (inside('style') && before.indexOf('>', before.lastIndexOf('<style')) >= 0) lang = 'css';
+  }
+  const line = before.slice(before.lastIndexOf('\n') + 1);
+  if (lang === 'html') {
+    let m = /<([A-Za-z][\w-]*|)$/.exec(before);
+    if (m) return {kind:'tag', prefix:m[1], items:HTML_TAGS.map(n => ({n, hint:'tag'}))};
+    m = /<[A-Za-z][\w:-]*(?:\s+[\w:-]+(?:="[^"<>]*"|='[^'<>]*')?)*\s+([\w-]*)$/.exec(before);
+    if (m && (m[1] || all)) return {kind:'attr', prefix:m[1], items:HTML_ATTRS.map(n => ({n, hint:'attribute'}))};
+    return all ? {kind:'newtag', prefix:'', items:HTML_TAGS.map(n => ({n, hint:'tag'}))} : null;
+  }
+  if (lang === 'css') {
+    const m = /(?:^|[{;\n])\s*([a-z-]*)$/.exec(before), open = before.lastIndexOf('{') > before.lastIndexOf('}');
+    return m && open && (m[1] || all) ? {kind:'prop', prefix:m[1], items:CSS_PROPS.map(n => ({n, hint:'property'}))} : null;
+  }
+  const bare = line.replace(/\\./g, '').replace(/"[^"]*"|'[^']*'|`[^`]*`/g, '');
+  if (/["'`]/.test(bare) || (lang === 'py' ? /#/ : /\/\//).test(bare)) return null;
+  const dot = lang !== 'c' && /([A-Za-z_$][\w$]*|[\])"'])\.([\w$]*)$/.exec(line);
+  if (dot) {
+    const mods = lang === 'py' ? PY_MOD : JS_MOD;
+    return {kind:'code', prefix:dot[2], member:true, items: Object.prototype.hasOwnProperty.call(mods, dot[1]) ? mods[dot[1]] : lang === 'py' ? PY_METHODS : JS_METHODS};
+  }
+  const prefix = (/[A-Za-z_$][\w$]*$/.exec(before) || [''])[0];
+  if (!prefix && !all) return null;
+  if (/\d$/.test(before.slice(0, before.length - prefix.length))) return null;
+  const x = LEX[lang], lib = lang === 'c' ? C_LIB : lang === 'py' ? PY_LIB : JS_LIB;
+  const items = lib.slice(), seen = new Set(items.map(i => i.n));
+  const add = (n, hint) => { if (!seen.has(n)) { seen.add(n); items.push({n, hint}); } };
+  [...x.ctl, ...x.kw, ...x.type].forEach(n => add(n, 'keyword'));
+  if (lang === 'py') Object.keys(PY_MOD).forEach(n => add(n, 'module'));
+  const rest = before.slice(0, pos - prefix.length) + ' ' + code.value.slice(pos);
+  (rest.match(/[A-Za-z_]\w{2,}/g) || []).forEach(n => add(n, 'in this file'));
+  return {kind:'code', prefix, items};
+}
+ 
+/* ---------- suggestion popup ---------- */
+const sug = $('#suggest');
+let shown = [], chosen = 0, ctx = null;
+function hideSuggest() { sug.hidden = true; shown = []; }
+function suggest(all) {
+  ctx = ws && ws.active && context(all);
+  if (!ctx) return hideSuggest();
+  const q = ctx.prefix.toLowerCase();
+  if (!all && ctx.items.some(i => i.n === ctx.prefix && !i.fn && ctx.kind === 'code')) return hideSuggest();
+  shown = ctx.items.filter(i => i.n.toLowerCase().startsWith(q));
+  if (!shown.length) return hideSuggest();
+  chosen = 0;
+  sug.innerHTML = shown.map((i, k) => '<div role="option" data-s="' + k + '"><i class="' + (i.fn ? 'f' : ctx.kind === 'tag' || ctx.kind === 'newtag' ? 'tg' : 'v') + '">' + (i.fn ? 'ƒ' : ctx.kind === 'tag' || ctx.kind === 'newtag' ? '&lt;&gt;' : '▪') + '</i><b>' + esc(i.n) + '</b><small>' + esc(i.hint) + '</small></div>').join('');
+  sug.hidden = false; sug.scrollTop = 0; mark(); place();
+}
+function mark() { [...sug.children].forEach((e, k) => e.classList.toggle('on', k === chosen)); const e = sug.children[chosen]; if (e) e.scrollIntoView({block:'nearest'}); }
+function place() {
+  const lines = code.value.slice(0, code.selectionStart).split('\n');
+  const c = document.createElement('canvas').getContext('2d'), st = getComputedStyle(code);
+  c.font = st.fontSize + ' ' + st.fontFamily;
+  const lh = settings.font * 1.5, wrap = $('#codewrap'), box = wrap.getBoundingClientRect();
+  const x = 8 + c.measureText(lines[lines.length - 1].replace(/\t/g, '    ')).width - code.scrollLeft;
+  const y = 8 + lines.length * lh - code.scrollTop;
+  sug.style.width = Math.min(300, box.width - 8) + 'px';
+  sug.style.left = Math.max(4, Math.min(box.left + x - 20, innerWidth - sug.offsetWidth - 4)) + 'px';
+  const bottom = $('#ide').offsetHeight - 70, below = box.top + y, above = box.top + y - lh;
+  const down = bottom - below >= 150 || bottom - below > above - 48;
+  sug.style.maxHeight = Math.max(80, Math.min(220, down ? bottom - below : above - 48)) + 'px';
+  sug.style.top = (down ? below : Math.max(48, above - sug.offsetHeight)) + 'px';
+}
+let quiet = false;
+function accept(k) {
+  const item = shown[k]; if (!item) return;
+  const pos = code.selectionStart, next = code.value[pos] || '';
+  let text = item.n, back = 0;
+  if (ctx.kind === 'tag' || ctx.kind === 'newtag') {
+    if (VOID.has(item.n)) text = item.n + '>';
+    else { text = item.n + '></' + item.n + '>'; back = item.n.length + 3; }
+    if (ctx.kind === 'newtag') text = '<' + text;
+  } else if (ctx.kind === 'attr') { if (next !== '=') { text = item.n + '=""'; back = 1; } }
+  else if (ctx.kind === 'prop') { if (next !== ':') { text = item.n + ': ;'; back = 1; } }
+  else if (item.fn && next !== '(') { text = item.n + '()'; back = /^\(\)/.test(item.hint) ? 0 : 1; }
+  quiet = true;
+  code.setSelectionRange(pos - ctx.prefix.length, pos);
+  insert(text, back);
+  if (back === 1 && /[)"]$/.test(text)) closers++;
+  lastValue = code.value;
+  quiet = false; hideSuggest();
+}
+sug.addEventListener('pointerdown', e => e.preventDefault());
+sug.addEventListener('click', e => { const d = e.target.closest('[data-s]'); if (d) accept(+d.dataset.s); });
+code.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== code) hideSuggest(); }, 150));
+code.addEventListener('pointerdown', hideSuggest);
+code.addEventListener('scroll', hideSuggest);
+function suggestKeys(e) {
+  if ((e.ctrlKey || e.metaKey) && e.code === 'Space') { e.preventDefault(); suggest(true); return true; }
+  if (sug.hidden) return false;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { chosen = (chosen + (e.key === 'ArrowDown' ? 1 : shown.length - 1)) % shown.length; mark(); }
+  else if (e.key === 'Enter' || e.key === 'Tab') accept(chosen);
+  else if (e.key === 'Escape') hideSuggest();
+  else { if (['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) hideSuggest(); return false; }
+  e.preventDefault(); return true;
+}
+ 
+/* ---------- auto close tags, brackets and quotes ---------- */
+const PAIRS = {'(':')', '[':']', '{':'}', '"':'"', "'":"'"};
+let lastValue = '', closers = 0;
+function openTag(text) {
+  const stack = [], re = /<!--[\s\S]*?-->|<(\/?)([A-Za-z][\w:-]*)(?:"[^"]*"|'[^']*'|[^"'<>])*?(\/?)>/g; let m;
+  while ((m = re.exec(text))) {
+    if (!m[2] || m[3] || VOID.has(m[2].toLowerCase())) continue;
+    if (!m[1]) stack.push(m[2]);
+    else { const i = stack.lastIndexOf(m[2]); if (i >= 0) stack.length = i; }
+  }
+  return stack.pop();
+}
+function assist() {
+  const value = code.value, typedOne = value.length === lastValue.length + 1, pos = code.selectionStart;
+  lastValue = value;
+  if (quiet || !ws.active) return;
+  const lang = langOf(extOf(ws.active)), ch = value[pos - 1], next = value[pos] || '';
+  if (typedOne && lang) {
+    const before = value.slice(0, pos);
+    let add = '', back = 0, skip = false;
+    if (lang === 'html' && ch === '>') {
+      const m = /<([A-Za-z][\w:-]*)(?:\s+(?:"[^"]*"|'[^']*'|[^"'<>\s\/]+|=)+)*\s*>$/.exec(before);
+      if (m && !VOID.has(m[1].toLowerCase()) && !value.startsWith('</' + m[1] + '>', pos)) { add = '</' + m[1] + '>'; back = add.length; }
+    } else if (lang === 'html' && ch === '/' && value[pos - 2] === '<') {
+      const t = openTag(before.slice(0, -2)); if (t) add = t + '>';
+    }
+    if (!add && closers > 0 && ')]}"\''.includes(ch) && next === ch) skip = true;
+    else if (!add && PAIRS[ch] && !/[\w$"'\\]/.test(next)) {
+      const quote = ch === '"' || ch === "'", prev = value[pos - 2] || '';
+      const inText = lang === 'html' && before.lastIndexOf('>') > before.lastIndexOf('<');
+      if (!(quote && (/[\w\\"']/.test(prev) || inText))) { add = PAIRS[ch]; back = 1; }
+    }
+    if (add || skip) return setTimeout(() => {
+      if (code.value !== value || code.selectionStart !== pos) return;
+      quiet = true;
+      if (skip) { code.setSelectionRange(pos, pos + 1); closers--; if (!document.execCommand('delete')) { code.setRangeText('', pos, pos + 1); edited(); } }
+      else { insert(add, back); if (PAIRS[ch] === add) closers++; }
+      quiet = false; lastValue = code.value;
+      if (ch === '/') hideSuggest(); else suggest(false);
+    }, 0);
+  }
+  if (typedOne ? /[\w$.<]/.test(ch) || (lang === 'html' && ch === ' ') : !sug.hidden) suggest(false); else hideSuggest();
+}
+ 
+let lines = 0;
+function paint() {
+  const v = code.value;
+  hl.innerHTML = highlight(v, extOf(ws.active)) + '\n ';
+  const n = v.split('\n').length;
+  if (n !== lines) { lines = n; gutter.textContent = Array.from({length:n}, (_, i) => i + 1).join('\n'); }
+  sync(); cursor();
+}
+function sync() { hl.scrollTop = code.scrollTop; hl.scrollLeft = code.scrollLeft; gutter.scrollTop = code.scrollTop; }
+function cursor() { const before = code.value.slice(0, code.selectionStart).split('\n'); $('#pos').textContent = ws.active ? 'Ln ' + before.length + ', Col ' + (before[before.length - 1].length + 1) : ''; }
+function loadEditor() {
+  const p = ws.active, open = p && has(p);
+  $('#editor').hidden = !open; $('#empty').hidden = !!open;
+  code.value = open ? ws.files[p] : ''; lines = 0; lastValue = code.value; closers = 0; hideSuggest();
+  $('#title').textContent = open ? p : 'CodeStudio';
+  $('#ftype').textContent = open ? LANGS[extOf(p)] || 'Text' : '';
+  if (open && $('#lang').querySelector('[value="' + extOf(p) + '"]')) $('#lang').value = extOf(p);
+  code.scrollTop = 0; code.scrollLeft = 0; paint();
+}
+function edited() { if (!ws.active) return; const first = !dirty.has(ws.active); ws.files[ws.active] = code.value; dirty.add(ws.active); if (first) renderTabs(); paint(); saveActive(); persist(); }
+code.addEventListener('input', () => { edited(); assist(); });
+code.addEventListener('scroll', sync);
+document.addEventListener('selectionchange', () => { if (document.activeElement === code) cursor(); });
+function insert(text, back = 0) {
+  code.focus();
+  if (!document.execCommand || !document.execCommand('insertText', false, text)) { code.setRangeText(text, code.selectionStart, code.selectionEnd, 'end'); edited(); }
+  if (back) code.selectionStart = code.selectionEnd = code.selectionStart - back;
+}
+code.addEventListener('keydown', e => {
+  if (suggestKeys(e)) return;
+  if (e.key === 'Tab') { e.preventDefault(); insert('    '); }
+  else if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey && !e.isComposing) {
+    const s = code.selectionStart, before = code.value.slice(0, s), line = before.slice(before.lastIndexOf('\n') + 1);
+    const tag = langOf(extOf(ws.active)) === 'html' && /<(?!\/|!)([A-Za-z][\w:-]*)[^<>]*>\s*$/.exec(line);
+    const ind = /^[ \t]*/.exec(line)[0], opens = /[{(\[:]\s*$/.test(line) || !!(tag && !VOID.has(tag[1].toLowerCase()) && !/\/>\s*$/.test(line));
+    e.preventDefault();
+    if (opens && ('})]'.includes(code.value[s] || ' ') || (tag && code.value.startsWith('</', s)))) insert('\n' + ind + '    \n' + ind, ind.length + 1);
+    else insert('\n' + ind + (opens ? '    ' : ''));
+  }
+});
+const KEYS = ['ƒx','Tab','{','}','(',')',';','"','=','[',']','<','>','+','-','*','/','%',"'",':',',','.','#','&','|','!','_','←','→','↶','↷'];
+$('#keys').innerHTML = KEYS.map(k => '<button data-k="' + esc(k) + '">' + esc(k) + '</button>').join('');
+$('#keys').addEventListener('pointerdown', e => e.preventDefault());
+$('#keys').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; code.focus();
+  if (k === 'ƒx') sug.hidden ? suggest(true) : hideSuggest();
+  else if (k === 'Tab') sug.hidden ? insert('    ') : accept(chosen);
+  else if (k === '←' || k === '→') code.selectionStart = code.selectionEnd = Math.max(0, code.selectionStart + (k === '←' ? -1 : 1));
+  else if (k === '↶' || k === '↷') document.execCommand(k === '↶' ? 'undo' : 'redo');
+  else insert(k);
+});
+function goLine(n) {
+  const a = code.value.split('\n'); const pos = a.slice(0, n - 1).join('\n').length + (n > 1 ? 1 : 0);
+  code.focus(); code.setSelectionRange(pos, pos + (a[n - 1] || '').length);
+  code.scrollTop = Math.max(0, (n - 3) * settings.font * 1.5); sync(); cursor();
+}
+function renderTabs() {
+  if (!ws.active) hideSuggest();
+  $('#tabs').innerHTML = ws.open.map(p => '<div class="tab' + (p === ws.active ? ' on' : '') + '" data-tab="' + esc(p) + '">' + badge(p) + esc(baseName(p)) + (dirty.has(p) ? ' ●' : '') + '<b data-close="' + esc(p) + '" aria-label="Close">×</b></div>').join('');
+}
+const badge = p => '<span class="ext ' + esc(extOf(p)) + '">' + esc((extOf(p) || '·').slice(0, 4).toUpperCase()) + '</span>';
+$('#tabs').onclick = e => {
+  const c = e.target.closest('[data-close]'); if (c) { saveActive(true); return closeTab(c.dataset.close); }
+  const t = e.target.closest('[data-tab]'); if (t) openFile(t.dataset.tab);
+};
+ 
+/* ---------- side bar ---------- */
+let view = null;
+function openSide(v) { view = v; $('#side').hidden = false; $('#shade').hidden = false; renderSide(); $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.view === v)); }
+function closeSide() { view = null; $('#side').hidden = true; $('#shade').hidden = true; $$('nav button').forEach(b => b.classList.remove('on')); }
+$$('nav button').forEach(b => b.onclick = () => view === b.dataset.view ? closeSide() : openSide(b.dataset.view));
+$('#shade').onclick = closeSide;
+const sbtn = (act, ic, label) => '<button class="ib" data-act="' + act + '" aria-label="' + label + '" title="' + label + '">' + icon(ic) + '</button>';
+function tree() {
+  const closed = ws.closed || (ws.closed = []);
+  const level = (dir, depth) => {
+    const dirs = ws.folders.filter(f => dirName(f) === dir).sort();
+    const files = Object.keys(ws.files).filter(f => dirName(f) === dir).sort();
+    const pad = 'style="padding-left:' + (10 + depth * 14) + 'px"';
+    return dirs.map(d => '<div class="item" ' + pad + ' data-dir="' + esc(d) + '"><span class="ext">' + (closed.includes(d) ? '▸' : '▾') + '</span><span class="n">' + esc(baseName(d)) + '</span><button class="more" data-more="' + esc(d) + '" data-isdir="1" aria-label="Folder options">⋮</button></div>' + (closed.includes(d) ? '' : level(d, depth + 1))).join('') +
+      files.map(f => '<div class="item' + (f === ws.active ? ' on' : '') + '" ' + pad + ' data-file="' + esc(f) + '">' + badge(f) + '<span class="n">' + esc(baseName(f)) + '</span><button class="more" data-more="' + esc(f) + '" aria-label="File options">⋮</button></div>').join('');
+  };
+  return level('', 0) || '<p class="pad hint">This workspace is empty. Create a file to begin.</p>';
+}
+function renderSide() {
+  if (!view) return;
+  const t = $('#sidetitle'), a = $('#sideacts'), b = $('#sidebody'); a.innerHTML = '';
+  if (view === 'files') {
+    t.textContent = dirHandle ? dirHandle.name : 'Explorer';
+    a.innerHTML = sbtn('newfile','newfile','New file') + sbtn('newfolder','newfolder','New folder') + sbtn('openfolder','folder','Open folder') + sbtn('import','upload','Import files');
+    b.innerHTML = tree() + '<div class="pad" style="padding-top:14px">' + (dirHandle ? '<button class="btn small ghost" data-act="closefolder">Close folder</button>' : '<button class="btn small" data-act="openfolder">Open device folder</button><button class="btn small ghost" data-act="importdir">Import folder (copy)</button><button class="btn small ghost" data-act="reopen">Reopen last folder</button><p class="hint">' + (canPick ? 'Opening a folder edits your real files.' : 'This browser cannot write to folders directly. Import a copy, then use Export to save it back.') + '</p>') + '<button class="btn small ghost" data-act="zip">Export all as ZIP</button></div>';
+  } else if (view === 'search') {
+    t.textContent = 'Search';
+    b.innerHTML = '<div class="pad"><input id="q" placeholder="Search in all files" autocapitalize="off"><input id="rep" placeholder="Replace with (current file)" autocapitalize="off"><button class="btn small ghost" data-act="replace">Replace in current file</button></div><div id="hits"></div>';
+    $('#q').oninput = () => {
+      const q = $('#q').value.toLowerCase(); let h = '', n = 0;
+      if (q) for (const [p, c] of Object.entries(ws.files)) c.split('\n').forEach((l, i) => { if (n < 100 && l.toLowerCase().includes(q)) { n++; h += '<div class="item" data-file="' + esc(p) + '" data-line="' + (i + 1) + '"><span class="n">' + esc(baseName(p)) + ':' + (i + 1) + '  ' + esc(l.trim()) + '</span></div>'; } });
+      $('#hits').innerHTML = h || (q ? '<p class="pad hint">No matches.</p>' : '');
+    };
+  } else if (view === 'runs') {
+    t.textContent = 'Saved outputs';
+    const list = Object.keys(ws.files).filter(f => f.startsWith('outputs/')).sort((x, y) => y.slice(-19).localeCompare(x.slice(-19)));
+    b.innerHTML = list.length ? list.map(f => '<div class="item" data-file="' + esc(f) + '">' + badge(f) + '<span class="n">' + esc(baseName(f)) + '</span><button class="more" data-more="' + esc(f) + '" aria-label="Options">⋮</button></div>').join('') : '<p class="pad hint">Run a program and its code, input and output are saved here.</p>';
+  } else if (view === 'profile') {
+    t.textContent = 'Profile';
+    const files = Object.keys(ws.files), outs = files.filter(f => f.startsWith('outputs/')).length;
+    b.innerHTML = '<div class="pad"><div class="row"><button data-act="photo" aria-label="Change photo"><span class="avatar" id="bigav" style="width:72px;height:72px;font-size:28px"></span></button></div>' +
+      (me.id === 'guest' ? '<p class="hint">You are using guest mode. Create an account to keep a separate workspace and protect it with a password.</p>' : '<p class="hint">' + esc(me.email) + '</p>') +
+      '<div class="stats"><div><b>' + (me.runs || 0) + '</b><span>runs</span></div><div><b>' + (files.length - outs) + '</b><span>files</span></div><div><b>' + outs + '</b><span>outputs</span></div></div>' +
+      '<label>Name<input id="pname" value="' + esc(me.name) + '"></label><label>About<textarea id="pbio" rows="3">' + esc(me.bio || '') + '</textarea></label><button class="btn small" data-act="saveprofile">Save profile</button>' +
+      (me.id === 'guest' ? '<button class="btn small ghost" data-act="logout">Sign in or create account</button>' : '<button class="btn small ghost" data-act="changepass">Change password</button><button class="btn small ghost" data-act="logout">Sign out</button><button class="btn small danger" data-act="delaccount">Delete account</button>') + '</div>';
+    avatar($('#bigav'));
+  } else {
+    t.textContent = 'Settings';
+    b.innerHTML = '<div class="pad"><label>Theme<select id="s_theme"><option value="dark">Dark</option><option value="light">Light</option></select></label><label>Editor font size<select id="s_font">' + [12,13,14,15,16,18,20].map(n => '<option>' + n + '</option>').join('') + '</select></label><label>How to give input<select id="s_mode"><option value="live">Interactive (type while it runs)</option><option value="text">Text input (type before running)</option></select></label><label class="check"><input type="checkbox" id="s_auto">Save each run to outputs/</label><button class="btn small ghost" data-act="pyload">Download Python for offline use</button><p class="hint">C, JavaScript, HTML and CSS work offline from the start. Python needs this download once.</p><button class="btn small ghost" data-act="tour">Show the intro again</button></div>';
+    $('#s_theme').value = settings.theme; $('#s_font').value = settings.font; $('#s_mode').value = settings.mode; $('#s_auto').checked = settings.auto;
+    b.onchange = () => { if (view !== 'settings') return; settings = {desk:settings.desk, theme:$('#s_theme').value, font:+$('#s_font').value, mode:$('#s_mode').value, auto:$('#s_auto').checked}; store.set('settings', settings); applySettings(); };
+  }
+}
+$('#sidebody').onclick = e => {
+  const more = e.target.closest('[data-more]'); if (more) { e.stopPropagation(); saveActive(true); return fileMenu(more.dataset.more, !!more.dataset.isdir); }
+  const d = e.target.closest('[data-dir]'); if (d) { const x = d.dataset.dir, i = ws.closed.indexOf(x); i < 0 ? ws.closed.push(x) : ws.closed.splice(i, 1); persist(); return renderSide(); }
+  const f = e.target.closest('[data-file]'); if (f) { const line = +f.dataset.line; openFile(f.dataset.file); if (line) goLine(line); }
+};
+function avatar(el) { if (me.photo) { el.style.backgroundImage = 'url("' + me.photo + '")'; el.textContent = ''; } else { el.style.backgroundImage = ''; el.textContent = (me.name || '?')[0].toUpperCase(); } }
+$('#pickphoto').onchange = e => {
+  const f = e.target.files[0]; if (!f) return; const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 128; const s = Math.min(img.width, img.height); c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 128, 128); me.photo = c.toDataURL('image/jpeg', .85); URL.revokeObjectURL(url); saveMe(); avatar($('#navav')); renderSide(); };
+  img.onerror = () => toast('That image could not be read.'); img.src = url; e.target.value = '';
+};
+function applySettings() {
+  document.documentElement.classList.toggle('light', settings.theme === 'light');
+  document.documentElement.style.setProperty('--fs', settings.font + 'px');
+  applyDesk();
+}
+ 
+/* ---------- desktop site and full screen ---------- */
+const viewport = $('meta[name=viewport]'), MOBILE_VIEW = viewport.content;
+const wideNow = () => innerWidth > 720;
+function applyDesk() {
+  const on = !!settings.desk, want = on ? 'width=980, viewport-fit=cover, interactive-widget=resizes-content' : MOBILE_VIEW;
+  if (viewport.content !== want) viewport.content = want;
+  document.documentElement.classList.toggle('desk', on);
+  $('#deskbtn').setAttribute('aria-pressed', on);
+  $('#ide').style.height = '';
+}
+async function lockLandscape() {
+  if (!settings.desk || !document.fullscreenElement) return;
+  try { await screen.orientation.lock('landscape'); } catch (e) { /* not supported on this device */ }
+}
+function toggleDesk() {
+  settings.desk = !settings.desk; store.set('settings', settings); hideSuggest(); applyDesk();
+  if (settings.desk) { lockLandscape(); toast('Desktop site on. Turn the phone sideways for bigger text.'); }
+  else { try { screen.orientation.unlock(); } catch (e) {} closeSide(); toast('Mobile view on'); }
+  setTimeout(() => { if (me) { if (view) renderSide(); else if (settings.desk && wideNow() && !focused) openSide('files'); } }, 250);
+}
+let focused = false, wasNative = false;
+function setFocus(on) {
+  focused = on; hideSuggest();
+  $('#ide').classList.toggle('focus', on);
+  $('#ide').classList.remove('showpanel');
+  const b = $('#fullbtn'); b.innerHTML = icon(on ? 'unfull' : 'full'); b.setAttribute('aria-pressed', on);
+  b.title = on ? 'Exit full screen' : 'Full screen'; b.setAttribute('aria-label', b.title);
+  if (on) closeSide();
+}
+async function toggleFull() {
+  const root = document.documentElement;
+  if (focused) {
+    setFocus(false); wasNative = false;
+    if (document.fullscreenElement) { try { await document.exitFullscreen(); } catch (e) {} }
+    return;
+  }
+  setFocus(true);
+  try { await root.requestFullscreen({navigationUI:'hide'}); wasNative = true; lockLandscape(); }
+  catch (e) { toast('This browser has no true full screen, so the side bar and terminal are hidden instead.'); }
+}
+/* the phone back gesture or Esc leaves full screen without using our button */
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && wasNative) { wasNative = false; setFocus(false); } });
+ 
+/* ---------- panel ---------- */
+let panel = 'term';
+function setPanel(p) {
+  panel = p;
+  for (const id of ['term','stdin','preview','console','problems']) $('#' + id).hidden = id !== p;
+  $$('[data-panel]').forEach(b => b.classList.toggle('on', b.dataset.panel === p));
+}
+$('#ptabs').addEventListener('click', e => { const b = e.target.closest('[data-panel]'); if (b) setPanel(b.dataset.panel); });
+$('#drag').addEventListener('pointerdown', e => {
+  const d = $('#drag'), h = $('#panel').offsetHeight, y = e.clientY, max = $('#center').offsetHeight - 130; d.setPointerCapture(e.pointerId);
+  d.onpointermove = ev => $('#panel').style.height = Math.max(36, Math.min(max, h + y - ev.clientY)) + 'px';
+  d.onpointerup = d.onpointercancel = () => d.onpointermove = null;
+});
+const term = $('#term');
+function print(s, cls) {
+  const near = term.scrollHeight - term.scrollTop - term.clientHeight < 60;
+  const last = term.lastElementChild;
+  if (last && last.tagName === 'SPAN' && last.className === (cls || '') && last.textContent.length < 4000) last.textContent += s;
+  else { const el = document.createElement('span'); el.className = cls || ''; el.textContent = s; term.appendChild(el); }
+  if (near) term.scrollTop = term.scrollHeight;
+}
+function problem(msg, line, file) {
+  const b = document.createElement('button'); b.className = 'prob'; b.textContent = msg;
+  b.onclick = () => { if (line && has(file)) { openFile(file); goLine(line); } };
+  $('#problems').appendChild(b);
+}
+ 
+/* ---------- running ---------- */
+let run = null, pyWorker = null, lastRun = null;
+const workerUrl = src => URL.createObjectURL(new Blob([src], {type:'text/javascript'}));
+const source = id => document.getElementById(id).textContent;
+const URLS = {};
+const makeWorker = k => new Worker(URLS[k] || (URLS[k] = workerUrl(k === 'c' ? source('w-engine') + source('w-c') : source('w-' + k))));
+function runButton() { const on = !!run; $('#run').classList.toggle('stop', on); $('#run').innerHTML = on ? '<svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14"/></svg>Stop' : '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Run'; }
+const stamp = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + '-' + z(d.getHours()) + z(d.getMinutes()) + z(d.getSeconds()); };
+function record(r) {
+  const bar = t => '==================== ' + t + ' ====================\n';
+  return bar('PROGRAM (' + r.file + ')') + r.src.replace(/\n*$/, '\n') + '\n' + bar('INPUT') + (r.inputs.length ? r.inputs.join('\n') + '\n' : '(none)\n') + '\n' + bar('OUTPUT') + (r.output.replace(/\n*$/, '\n') || '\n');
+}
+function saveRecord(manual) {
+  if (!lastRun) return manual && toast('Run a program first.');
+  if (!manual && !settings.auto) return;
+  let path = lastRun.saved;
+  if (!path) { const base = 'outputs/' + baseName(lastRun.file).replace(/\W+/g, '_') + '_' + stamp(); path = base + '.txt'; for (let n = 2; has(path); n++) path = base + '-' + n + '.txt'; }
+  lastRun.saved = path;
+  writeFile(path, record(lastRun));
+  if (view) renderSide();
+  if (manual) toast('Saved to ' + path); else print('Saved to ' + path + '\n', 'sys');
+}
+function endEntry() { const e = $('#entry'); if (e) e.remove(); }
+function stop(msg) {
+  if (!run) return;
+  const r = run; run = null; endEntry();
+  if (r.worker) { r.worker.terminate(); if (r.worker === pyWorker) pyWorker = null; }
+  if (msg) { print('\n' + msg + '\n', 'sys'); r.output += '\n' + msg + '\n'; }
+  runButton();
+  if (r.record) { lastRun = r; saveRecord(false); }
+}
+function sendInput(line) {
+  const r = run; if (!r) return;
+  if (line !== null) r.inputs.push(line); else r.eof = true;
+  if (r.lang === 'c') r.worker.postMessage({type:'input', line});
+  else if (r.lang === 'py') r.worker.postMessage(job(r));
+  else { r.worker.terminate(); r.worker = spawn(r); r.worker.postMessage(job(r)); }
+}
+const job = r => ({type:'run', code:r.src, name:baseName(r.file), inputs:r.inputs, eof:r.eof, skip:r.sent, files:r.files});
+function needInput() {
+  const r = run;
+  if (settings.mode === 'text') return sendInput(r.queue.length ? r.queue.shift() : null);
+  endEntry(); setPanel('term');
+  const f = document.createElement('form'); f.id = 'entry';
+  f.innerHTML = '<input aria-label="Program input" placeholder="Type input, then press Enter" autocomplete="off" autocapitalize="off" enterkeyhint="send"><button class="btn small">Send</button><button type="button" class="btn small ghost" title="End of input">EOF</button>';
+  f.onsubmit = e => { e.preventDefault(); const v = f.firstChild.value; endEntry(); print(v + '\n', 'in'); r.output += v + '\n'; sendInput(v); };
+  f.lastChild.onclick = () => { endEntry(); sendInput(null); };
+  term.appendChild(f); f.firstChild.focus(); term.scrollTop = term.scrollHeight;
+}
+function spawn(r) {
+  let w;
+  if (r.lang === 'py') w = pyWorker || (pyWorker = makeWorker('py'));
+  else w = makeWorker(r.lang);
+  w.onmessage = ({data}) => {
+    if (run !== r) return;
+    if (data.type === 'out') { print(data.s); r.output += data.s; r.sent += data.s.length; }
+    else if (data.type === 'status') print(data.s + '\n', 'sys');
+    else if (data.type === 'need') { clearTimeout(r.timer); needInput(); }
+    else if (data.type === 'done') { const m = '\n...Program finished with exit code ' + (data.code || 0) + '\n'; print(m, 'sys'); r.output += m; finish(); }
+    else if (data.type === 'error') {
+      print((r.output && !r.output.endsWith('\n') ? '\n' : '') + data.msg + '\n', 'er'); r.output += '\n' + data.msg + '\n';
+      problem(data.msg, data.line, r.file); if (data.compile) setPanel('problems'); finish();
+    }
+  };
+  w.onerror = e => { e.preventDefault(); if (run !== r) return; print('Runner failed: ' + (e.message || 'could not start') + '\n', 'er'); stop(); };
+  return w;
+  function finish() { if (r.lang !== 'py') r.worker.terminate(); r.worker = null; stop(); }
+}
+function start() {
+  if (run) return stop('...Stopped');
+  saveActive(true);
+  if (focused) $('#ide').classList.add('showpanel');
+  const p = ws.active; if (!p) return toast('Open a file first.');
+  const ext = extOf(p);
+  if (ext === 'html' || ext === 'htm') return preview(p);
+  if (ext === 'css') { const html = Object.keys(ws.files).find(f => dirName(f) === dirName(p) && /\.html?$/.test(f)); return html ? preview(html) : preview(p); }
+  if (ext === 'js' && /\bdocument\./.test(ws.files[p])) { const html = Object.keys(ws.files).find(f => dirName(f) === dirName(p) && /\.html?$/.test(f) && ws.files[f].includes(baseName(p))); if (html) return preview(html); }
+  if (!['c','py','js'].includes(ext)) return toast('Choose a C, Python, JavaScript, HTML or CSS file to run.');
+  term.textContent = ''; $('#problems').textContent = ''; setPanel('term');
+  if (innerWidth <= 720) closeSide();
+  const files = {};
+  if (ext === 'py') for (const [f, c] of Object.entries(ws.files)) if (dirName(f) === dirName(p)) files[baseName(f)] = c;
+  const text = $('#stdin').value.replace(/\n$/, '');
+  const r = run = {lang:ext, file:p, src:ws.files[p], inputs:[], output:'', sent:0, eof:false, record:true, files, queue: settings.mode === 'text' && text ? text.split('\n') : []};
+  me.runs = (me.runs || 0) + 1; saveMe(); runButton();
+  try { r.worker = spawn(r); r.worker.postMessage(job(r)); }
+  catch (e) { print('This browser blocked background workers: ' + e.message + '\n', 'er'); run = null; runButton(); }
+}
+ 
+/* ---------- HTML preview ---------- */
+function resolve(dir, ref) { const out = dir ? dir.split('/') : []; for (const s of ref.split(/[?#]/)[0].split('/')) { if (s === '..') out.pop(); else if (s && s !== '.') out.push(s); } return out.join('/'); }
+const BRIDGE = '(' + function () {
+  const send = (k, v) => parent.postMessage({cs:k, v}, '*');
+  const fmt = x => { try { return typeof x === 'object' ? JSON.stringify(x) : String(x); } catch (e) { return String(x); } };
+  for (const k of ['log','info','warn','error']) console[k] = (...a) => send(k === 'error' ? 'err' : 'log', a.map(fmt).join(' '));
+  addEventListener('error', e => send('err', e.message + (e.lineno ? ' (line ' + e.lineno + ')' : '')));
+  const p = window.prompt; window.prompt = (q, d) => { const v = p.call(window, q, d); send('input', (q || 'prompt') + ': ' + v); return v; };
+  const al = window.alert; window.alert = m => { send('log', 'alert: ' + m); al.call(window, m); };
+  addEventListener('change', e => { const t = e.target; if (t && 'value' in t && t.type !== 'password') send('input', (t.id || t.name || t.placeholder || t.tagName.toLowerCase()) + ': ' + (t.type === 'checkbox' || t.type === 'radio' ? t.checked : t.value)); }, true);
+  addEventListener('message', e => { if (e.data === 'cs-snapshot') { const c = document.body.cloneNode(true); c.querySelectorAll('script,style').forEach(x => x.remove()); const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:-9999px'; d.appendChild(c); document.body.appendChild(d); const text = c.innerText; d.remove(); send('page', text.trim()); } });
+} + ')();';
+let web = null;
+function preview(p) {
+  const ext = extOf(p), dir = dirName(p);
+  let html = ext === 'css' ? '<!DOCTYPE html><style>' + ws.files[p] + '</style><h1>Heading</h1><p>A paragraph with a <a href="#">link</a>.</p><button>Button</button> <input placeholder="Input">' : ws.files[p];
+  html = html.replace(/<link\b[^>]*href=["']([^"':]+\.css)["'][^>]*>/gi, (m, ref) => { const f = resolve(dir, ref); return has(f) ? '<style>\n' + ws.files[f] + '\n</style>' : m; });
+  html = html.replace(/<script\b([^>]*)\bsrc=["']([^"':]+\.js)["']([^>]*)>\s*<\/script>/gi, (m, a, ref, b) => { const f = resolve(dir, ref); return has(f) ? '<script' + a + b + '>\n' + ws.files[f].replace(/<\/script/gi, '<\\/script') + '\n<\/script>' : m; });
+  const tag = '<script>' + BRIDGE + '<\/script>';
+  html = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, m => m + tag) : /^\s*<!doctype[^>]*>/i.test(html) ? html.replace(/^\s*<!doctype[^>]*>/i, m => m + tag) : tag + html;
+  web = {file:p, src:ws.files[p], inputs:[], logs:[], output:''};
+  $('#console').textContent = ''; $('#problems').textContent = ''; lastRun = null;
+  $('#preview').srcdoc = html; setPanel('preview');
+  if ($('#panel').offsetHeight < $('#center').offsetHeight * .5) $('#panel').style.height = '62%';
+  if (innerWidth <= 720) closeSide();
+  me.runs = (me.runs || 0) + 1; saveMe();
+}
+addEventListener('message', e => {
+  if (!web || e.source !== $('#preview').contentWindow || !e.data || !e.data.cs) return;
+  const {cs, v} = e.data;
+  if (cs === 'input') web.inputs.push(String(v));
+  else if (cs === 'page') {
+    lastRun = {file:web.file, src:web.src, inputs:web.inputs, output:'[Page text]\n' + v + (web.logs.length ? '\n\n[Console]\n' + web.logs.join('\n') : ''), saved:web.saved};
+    saveRecord(true); web.saved = lastRun.saved;
+  } else {
+    if (web.logs.length >= 500) return;
+    web.logs.push(String(v));
+    const d = document.createElement('div'); d.textContent = v; if (cs === 'err') { d.style.color = 'var(--red)'; problem(String(v), 0, web.file); } $('#console').appendChild(d);
+  }
+});
+ 
+/* ---------- actions ---------- */
+const COMMANDS = [['Run / Stop','run'],['New file','newfile'],['New folder','newfolder'],['Open device folder','openfolder'],['Import files','import'],['Save file','save'],['Save output','saveout'],['Download current file','dl'],['Export all as ZIP','zip'],['Toggle theme','theme'],['Full screen on / off','full'],['Desktop site on / off','desk'],['Sign out','logout']];
+const ACT = {
+  run: start, desk: toggleDesk, full: toggleFull,
+  hidepanel: () => $('#ide').classList.remove('showpanel'),
+  menu: () => view ? closeSide() : openSide('files'),
+  save: () => { if (ws.active) { dirty.add(ws.active); saveActive(true); toast(dirHandle ? 'Saved to folder' : 'Saved on this device'); } },
+  palette: async () => { const r = await dialog('Commands', '', COMMANDS.map(c => ({label:c[0], cls:'ghost small'})).concat({label:'Close', cls:'small'})); if (r && COMMANDS[r.i]) ACT[COMMANDS[r.i][1]](); else if (r && r.i === 0) ACT.run(); },
+  newfile: () => newFile(), newfolder: newFolder, openfolder: () => openFolder(), closefolder: closeFolder,
+  import: () => $('#pickfiles').click(), importdir: () => $('#pickdir').click(),
+  reopen: async () => { const h = canPick && await handleStore(); h ? openFolder(h) : toast('No folder opened before on this device.'); },
+  zip: () => { saveActive(true); download('codestudio-project.zip', zip(ws.files)); },
+  dl: () => ws.active && download(baseName(ws.active), ws.files[ws.active]),
+  replace: () => { const q = $('#q').value; if (!q || !ws.active) return toast('Open a file and enter the text to find.'); const n = code.value.split(q).length - 1; code.value = code.value.split(q).join($('#rep').value); edited(); toast('Replaced ' + n + ' match' + (n === 1 ? '' : 'es')); },
+  clear: () => { if (panel === 'stdin') $('#stdin').value = ''; else if (panel === 'preview') { $('#preview').srcdoc = ''; web = null; } else if (panel === 'term') { if (!run) term.textContent = ''; } else $('#' + panel).textContent = ''; },
+  saveout: () => { if (panel === 'preview' || panel === 'console') { if (web) return $('#preview').contentWindow.postMessage('cs-snapshot', '*'); } saveRecord(true); },
+  theme: () => { settings.theme = settings.theme === 'dark' ? 'light' : 'dark'; store.set('settings', settings); applySettings(); renderSide(); },
+  tour: () => { slide = 0; closeSide(); showStart(); },
+  pyload: () => {
+    if (run) return toast('Stop the running program first.');
+    term.textContent = ''; setPanel('term'); closeSide();
+    const r = run = {lang:'py', file:'', output:'', sent:0, record:false, inputs:[]}; runButton();
+    r.worker = spawn(r); r.worker.postMessage({type:'preload'});
+  },
+  photo: () => $('#pickphoto').click(),
+  saveprofile: () => { const n = $('#pname').value.trim(); if (!n) return toast('Name cannot be empty.'); me.name = n; me.bio = $('#pbio').value; saveMe(); avatar($('#navav')); renderSide(); toast('Profile saved'); },
+  changepass: async () => {
+    const r = await dialog('Change password', '<input name="old" type="password" placeholder="Current password"><input name="neu" type="password" placeholder="New password (6+ characters)">', [{label:'Change password'}, {label:'Cancel', cls:'ghost'}]);
+    if (!r || r.i !== 0) return;
+    const kind = me.pass.split(':')[0];
+    if (await hash(r.data.old, me.salt, kind) !== me.pass) return toast('Current password is wrong.');
+    if (r.data.neu.length < 6) return toast('New password needs at least 6 characters.');
+    me.pass = await hash(r.data.neu, me.salt, kind); saveMe(); toast('Password changed');
+  },
+  logout: () => { if (focused) toggleFull(); if (run) stop(); saveActive(true); flushWs(); store.del('session'); me = null; ws = null; dirHandle = null; web = null; lastRun = null; $('#preview').srcdoc = ''; term.textContent = ''; $('#stdin').value = ''; closeSide(); showAuth('login'); },
+  delaccount: async () => { if (!await confirm_('Delete this account and its files from this device?')) return; const id = me.id, u = users(); ACT.logout(); delete u[id]; store.set('users', u); store.del('ws_' + id); }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && me) ACT[b.dataset.act](); });
+$('#lang').onchange = () => {
+  const l = $('#lang').value, name = l === 'html' ? 'web/index.html' : l === 'css' ? 'web/style.css' : 'main.' + l;
+  const found = has(name) ? name : Object.keys(ws.files).find(f => extOf(f) === l && !f.startsWith('outputs/'));
+  if (found) return openFile(found);
+  writeFile(name, TEMPLATES[l]); openFile(name);
+};
+document.addEventListener('keydown', e => {
+  if (!me) return;
+  const m = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
+  if (m && k === 's') { e.preventDefault(); ACT.save(); }
+  else if ((m && e.key === 'Enter') || e.key === 'F9') { e.preventDefault(); start(); }
+  else if (m && k === 'p') { e.preventDefault(); ACT.palette(); }
+});
+const net = () => $('#net').textContent = navigator.onLine ? '● Online' : '○ Offline';
+addEventListener('online', net); addEventListener('offline', net);
+/* keep the editor above the phone keyboard */
+if (window.visualViewport) visualViewport.addEventListener('resize', () => {
+  const fit = !settings.desk && visualViewport.scale < 1.01;
+  $('#ide').style.height = fit ? visualViewport.height + 'px' : '';
+  if (fit) scrollTo(0, 0);
+});
+ 
+/* ---------- boot ---------- */
+function enter() {
+  if (me.id !== 'guest') store.set('session', me.id); else { store.set('session', 'guest'); saveMe(); }
+  ws = store.get(wsKey(), null) || freshWs(); dirHandle = null; dirty.clear(); persist();
+  show('ide'); $('#authform').reset(); avatar($('#navav'));
+  renderTabs(); loadEditor(); setPanel('term'); runButton(); net(); closeSide();
+  if (innerWidth > 720) openSide('files');
+  term.textContent = ''; print('Welcome, ' + me.name + '. Press Run to start your program.\n', 'sys');
+}
+settings = store.get('settings', {theme:'dark', font:14, mode:'live', auto:true});
+applySettings();
+const sess = store.get('session', null);
+if (sess === 'guest') { me = store.get('guest', {id:'guest', name:'Guest', email:'', bio:'', runs:0}); enter(); }
+else if (sess && users()[sess]) { me = users()[sess]; enter(); }
+else if (store.get('seen', false)) showAuth('login');
+else showStart();
+})();
+</script>
+</body>
+</html>
+ 
